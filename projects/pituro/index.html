@@ -2,6 +2,7 @@
 <html lang="hr">
 <head>
 <meta charset="utf-8">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("anim");setTimeout(()=>document.documentElement.classList.add("go"),2600)}</script>
 <title>Pituro</title>
 <meta name="claude:search" content="Website of Pituro, an interior painting and plastering company, written in Croatian and built around phone calls. A roller paints a plaster wall yellow. Visitors try eight wall materials and seven colours in a photorealistic living room, see the layers of a wall and calculate paint. White, yellow and black on scanned wall textures. Contractor landing page, wall visualizer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -237,11 +238,17 @@ footer{padding-top:160px}footer b{margin-bottom:44px}
 @media(max-width:760px){#hero .txt{padding-block:40px 26px}#hero .txt p{font-size:18px;margin:16px 0 24px;max-width:38ch}#hero .row{gap:6px 24px}#grab span{left:56px}#hero .floor{height:82px}#props{height:360px;right:-44px}}
 /* okretanje runa: 12 položaja i jedan razmazan za brze poteze */
 #roller{width:200px;height:760px}#roller img{display:block;max-width:none}
-#roller i{position:absolute;left:0;top:0;width:200px;height:70px;background:0 0/200px 910px no-repeat;visibility:hidden}
+#roller i{position:absolute;left:0;top:0;width:200px;height:70px;overflow:hidden;visibility:hidden}#roller i img{clip-path:none!important;width:200px;height:910px;will-change:transform}
 #roller.spin i{visibility:visible}#roller.spin img{clip-path:inset(70px 0 0)}
-/* naslovi redak po redak: mjesta za kvačice i repove slova */
-:is(h1,h2):has(.ln-mask){display:flow-root}.ln-mask{padding:.12em .06em .2em;margin:-.12em -.06em 0}.ln-mask~.ln-mask{margin-top:-.32em}.ln-mask:last-child{margin-bottom:-.2em}
-#hero.held #sun{opacity:0!important}
+/* Ulazak teksta: samo pomak i prozirnost, pa ga crta grafička kartica neovisno o ostatku stranice */
+.rijec{display:inline-block;font-style:normal}
+@keyframes glide{from{opacity:0;transform:translate3d(0,var(--y0,.5em),0)}}
+@keyframes show{from{opacity:0}}
+.anim .rijec,.anim .rv,.anim #hero .txt>:not(h1),.anim .base li,.anim #props{opacity:.001}.anim h1 .rijec,.anim #hero .txt>:not(h1),.anim .base li{will-change:transform,opacity}.anim #props{will-change:transform}
+.anim.go h1 .rijec,.anim .in-view .rijec,.anim .in-view.rv,.anim.go #hero .txt>:not(h1),.anim.go .base li,.anim.go #props{opacity:1;animation:glide 1.5s cubic-bezier(.22,.7,.2,1) backwards;animation-delay:calc(var(--d,0s) + var(--i,0)*.085s)}
+.anim.go h1 .rijec{--d:.4s}.anim.go #hero .txt>p{--d:.85s;--y0:26px}.anim.go #hero .txt>.row{--d:1.02s;--y0:26px}
+.anim .rv{--y0:34px}.anim.go .base li{--d:1.15s;--y0:20px}.base li:nth-child(2){--i:1.4}.base li:nth-child(3){--i:2.8}
+.anim.go #props{animation-name:show;animation-duration:.9s;--d:0s}
 </style>
 </head>
 <body>
@@ -263,7 +270,7 @@ footer{padding-top:160px}footer b{margin-bottom:44px}
  <div class="floor"></div>
  <img id="props" src="img/ljestve.webp" width="1080" height="1150" alt="Drvene skale i kanta žute boje Pituro">
  <div class="in">
-  <div class="txt"><h1>Ljepota prostora <span>je preciznost izvedbe</span></h1>
+  <div class="txt"><h1><i class="rijec">Ljepota</i> <i class="rijec" style="--i:1">prostora</i> <span><i class="rijec" style="--i:2">je</i> <i class="rijec" style="--i:3">preciznost</i> <i class="rijec" style="--i:4">izvedbe</i></span></h1>
   <p>Izvodimo soboslikarske radove u stanovima, kućama i poslovnim prostorima, od pripreme podloge do završnog sloja boje.</p>
   <div class="row"><a class="btn big" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite 000 000 000</span></a><a class="more" href="#isprobaj">Usporedite materijale i boje</a></div></div>
   <div class="pic"></div>
@@ -344,7 +351,7 @@ footer{padding-top:160px}footer b{margin-bottom:44px}
  <small>Materijali na prikazima: Poly Haven, CC0.</small></div></div></footer>
 <a class="btn y" id="fab" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite 000 000 000</span></a>
 
-<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap;
@@ -396,23 +403,33 @@ const lay=()=>{
  strips=Array.from({length:n},(_,i)=>({x:h.width-S+6-i*(S-8),a:i%2?bot:y0,b:i%2?y0:bot}));
  const l=strips[n-1];l.a=y0;l.b=y0+(bot-y0)*(wide?.44:.3);if(!wide)l.x=Math.max(l.x,-20);
 };
-const fill=(s,y1,y2)=>{const lo=Math.min(y1,y2),hi=Math.max(y1,y2);for(let y=Math.floor(lo);y<hi;y++){const l=jag(s.x,y),r=-jag(s.x+9,y);cx.fillRect(s.x+l,y,S-l+r,1.2)}};
+const fill=(s,y1,y2)=>{const lo=Math.floor(Math.min(y1,y2)),hi=Math.ceil(Math.max(y1,y2))+1;if(hi-lo<2)return;cx.beginPath();for(let y=lo;y<=hi;y++)cx.lineTo(s.x+jag(s.x,y),y);for(let y=hi;y>=lo;y--)cx.lineTo(s.x+S-jag(s.x+9,y),y);cx.fill()};
 const grab=$('grab'),pos={x:0,y:0};
-const nap=rol.querySelector('i'),sheet=new Image;let frame=-1,py=null;
-sheet.src='img/valjak-okret.webp';sheet.decode().then(()=>{nap.style.backgroundImage=`url(${sheet.src})`;rol.classList.add('spin')}).catch(()=>{});
+const nap=rol.querySelector('i'),sheet=new Image;sheet.alt='';sheet.draggable=false;let frame=-1,py=null;
+sheet.src='img/valjak-okret.webp';const spun=sheet.decode().then(()=>{nap.append(sheet);rol.classList.add('spin')}).catch(()=>{});
 /* 2 px puta po zidu = jedan položaj; period je 24 px opsega */
-const place=(x,y)=>{const dy=py===null?0:Math.abs(y-py),f=dy>11?12:((Math.round(y/2)%12)+12)%12;py=y;if(f!==frame){frame=f;nap.style.backgroundPosition=`0 ${-70*f}px`}
+const place=(x,y)=>{const dy=py===null?0:Math.abs(y-py),f=dy>11?12:((Math.round(y/2)%12)+12)%12;py=y;if(f!==frame){frame=f;sheet.style.transform=`translate3d(0,${-70*f}px,0)`}
  pos.x=x;pos.y=y;rol.style.transform=grab.style.transform=`translate3d(${x-20}px,${y-40}px,0)`};
 let drops=0;const drip=(x,y)=>{if(still||drops>14||Math.random()>.12)return;drops++;const d=document.createElement('div'),k=3+Math.random()*6;d.className='drop';d.style.width=d.style.height=k+'px';hero.append(d);
  gsap.fromTo(d,{x:x+Math.random()*S,y},{x:'+='+(Math.random()*90-45),y:hero.clientHeight-30,duration:.5+Math.random()*.5,ease:'power2.in',onComplete(){d.remove();drops--}})};
 const done=()=>{lay();strips.forEach(s=>fill(s,s.a,s.b));const l=strips.at(-1);place(l.x,l.b);place(l.x,l.b);busy=false;grab.classList.add('tip')};
 const start=()=>{
- pat=cx.createPattern(img,'repeat');pat.setTransform(new DOMMatrix().scale(.5));if(still)return done();
- lay();run=gsap.timeline({onComplete(){busy=false;place(pos.x,pos.y);if(pt)hold();else grab.classList.add('tip')}});
+ if(still)return done();
+ run=gsap.timeline({onComplete(){busy=false;place(pos.x,pos.y);if(pt)hold();else grab.classList.add('tip')}});
  strips.forEach((s,i)=>{const o={y:s.a};let last=s.a;
   run.to(o,{y:s.b,duration:i===strips.length-1?.8:.62,ease:'power1.inOut',onUpdate(){fill(s,last,o.y);last=o.y;place(s.x,o.y);drip(s.x,o.y)}},i?'>.04':.25)});
 };
-img.onload=()=>Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]).then(start);img.src='img/zuta.webp';
+const ready=i=>i.decode().catch(()=>{}),wait=t=>new Promise(r=>setTimeout(r,t)),frames=n=>new Promise(r=>{const f=()=>n--?requestAnimationFrame(f):r();f()});
+const enter=()=>document.documentElement.classList.add('go');
+img.src='img/zuta.webp';
+/* gotova bitmapa: platno je više ne mora raspakiravati usred animacije */
+let bmp=img;const painted=ready(img).then(()=>createImageBitmap(img)).then(b=>{bmp=b}).catch(()=>{});
+Promise.race([Promise.all([painted,spun,ready(rol.querySelector('img')),ready($('props')),document.fonts?.ready]),wait(1800)]).then(async()=>{
+ if(!img.naturalWidth){enter();await painted;if(!img.naturalWidth)return}
+ /* prvo crtanje uzorka je najsporije, zato se obavi prije nego što se išta pokrene */
+ pat=cx.createPattern(bmp,'repeat');pat.setTransform(new DOMMatrix().scale(.5));lay();cx.globalAlpha=.004;cx.fillRect(0,0,hero.clientWidth,hero.clientHeight);cx.globalAlpha=1;
+ if(!still)place(strips[0].x,strips[0].a);
+ await frames(3);cx.clearRect(0,0,hero.clientWidth+9,hero.clientHeight+9);await frames(4);await new Promise(r=>window.requestIdleCallback?requestIdleCallback(r,{timeout:300}):r());enter();if(!still)await wait(650);start()});
 let hw=innerWidth;const heroRO=new ResizeObserver(()=>{if(!pat||innerWidth===hw)return;hw=innerWidth;run?.kill();aim=null;done()});heroRO.observe(hero);
 /* Upravljanje: valjak glatko prati pokazivač, a trag se crta jednom po sličici. */
 let pt=null,box,aim=null,off0=[0,0];
@@ -490,6 +507,14 @@ document.querySelectorAll('.opts').forEach(o=>o.addEventListener('pointerleave',
 const nearIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){nearIO.disconnect();space(0);warm()}},{rootMargin:'900px'});nearIO.observe(room);
 if(!still){const demoIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;demoIO.disconnect();if(off)return;demo=gsap.timeline();[[4,0],[3,0],[1,3]].forEach(([m,c],i)=>demo.call(()=>{$('mat'+m).checked=$('col'+c).checked=true;sel()},null,1.2+i*1.7))},{threshold:.6});demoIO.observe(room)}
 
+/* naslovi i blokovi uklize kad dođu na red */
+if(!still){
+ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);e.target.classList.add('in-view')}}),{rootMargin:'0px 0px -9% 0px'});
+ document.querySelectorAll('h2').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<i class="rijec" style="--i:${i}">${w}</i>`).join(' ');seen.observe(h)});
+ document.querySelectorAll('.head p,#try,.res,form,#flow li:not(#line)').forEach(e=>{e.classList.add('rv');if(e.matches('.head p'))e.style.setProperty('--d','.18s');seen.observe(e)});
+ document.querySelectorAll('#flow li:not(#line)').forEach((e,i)=>e.style.setProperty('--i',i*1.5));
+}
+
 /* mekše pomicanje, samo uz miš */
 let lenis=null;
 if(!still&&window.Lenis&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.documentElement.style.scrollBehavior='auto';lenis=new Lenis({lerp:.13,autoRaf:true,anchors:true})}
@@ -515,32 +540,18 @@ const fab=$('fab'),vis=new Map([[hero,true]]),fabIO=new IntersectionObserver(es=
 
 /* animacije pri pomicanju; tekst je uvijek vidljiv */
 if(!still){
- gsap.registerPlugin(ScrollTrigger,SplitText);lenis?.on('scroll',ScrollTrigger.update);
- /* naslov se diže iza ruba, redak po redak; nakon toga tekst je opet običan */
- const lines=(h,o)=>{let sp;sp=SplitText.create(h,{type:'lines',mask:'lines',linesClass:'ln',autoSplit:true,onSplit:x=>gsap.from(x.lines,{yPercent:130,duration:1,stagger:.13,ease:'power4.out',onComplete(){x.revert();x.kill?.()},...o})})};
- const h1=document.querySelector('h1'),fonts=Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]);
- gsap.set(h1,{autoAlpha:0});
- fonts.then(()=>{gsap.set(h1,{autoAlpha:1});lines(h1,{delay:.1});
-  gsap.utils.toArray('h2').forEach(h=>lines(h,{scrollTrigger:{trigger:h,start:'top 90%',once:true}}))});
- gsap.from('#hero .txt>:not(h1)',{y:30,opacity:0,duration:.8,stagger:.12,delay:.45,ease:'power3.out'});
- gsap.from('.base li',{y:24,opacity:0,duration:.7,stagger:.12,delay:.9,ease:'power3.out'});
- gsap.from('#props',{opacity:0,duration:.9,delay:.5,ease:'power3.out'});
+ gsap.registerPlugin(ScrollTrigger);lenis?.on('scroll',ScrollTrigger.update);
  gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
  const on=(t,s='top 85%')=>({trigger:t,start:s,once:true});
- gsap.utils.toArray('.head').forEach(h=>gsap.from(h.querySelectorAll('p'),{y:34,opacity:0,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:on(h,'top 92%')}));
  gsap.from('#svc i',{clipPath:'inset(100% 0 0 0)',duration:.8,stagger:.09,ease:'power3.inOut',scrollTrigger:on('#svc')});
  const mm=gsap.matchMedia();
  mm.add('(min-width:901px)',()=>{gsap.fromTo('#lay li+li .tx',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',stagger:.5,ease:'none',scrollTrigger:{trigger:'#lay',start:'top 80%',end:'top 22%',scrub:.6}})});
  mm.add('(max-width:900px)',()=>{gsap.utils.toArray('#lay li+li .tx').forEach(t=>gsap.fromTo(t,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:t,start:'top 92%',end:'top 55%',scrub:.6}}))});
- gsap.from('#try',{y:40,duration:.9,ease:'power3.out',scrollTrigger:on('#try')});
  gsap.fromTo('#line',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:'#flow',start:'top 85%',end:'top 35%',scrub:.6}});
- gsap.from('#flow li:not(#line)',{y:40,duration:.7,stagger:.12,ease:'power3.out',scrollTrigger:on('#flow')});
  gsap.utils.toArray('#flow path').forEach(p=>{const l=p.getTotalLength();gsap.fromTo(p,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:1.5,ease:'power2.inOut',scrollTrigger:on('#flow')})});
  gsap.utils.toArray('.num').forEach(n=>gsap.fromTo(n,{'--p':0},{'--p':1,duration:.9,ease:'power3.inOut',scrollTrigger:on(n,'top 88%')}));
  gsap.to('#props',{yPercent:7,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
  if(!matchMedia('(hover:hover)').matches)gsap.utils.toArray('#svc li:not(.ask)').forEach(l=>ScrollTrigger.create({trigger:l,start:'top 56%',end:'bottom 56%',toggleClass:'on'}));
- gsap.from('.res',{x:60,duration:.8,ease:'power3.out',scrollTrigger:on('.res')});
- gsap.from('form',{y:60,duration:.8,ease:'power3.out',scrollTrigger:on('form')});
  gsap.from('#drip',{scaleY:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top 95%',end:'top 55%',scrub:.8}});
  document.fonts?.ready.then(()=>ScrollTrigger.refresh());
  $('faq').addEventListener('toggle',()=>ScrollTrigger.refresh(),true);

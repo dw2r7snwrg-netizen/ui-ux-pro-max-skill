@@ -14,4 +14,4 @@ Modeli namještaja preuzeti su kroz npm paket `fitout-assets` (CC0). Prostorije,
 | drvo | wood_plank_wall |
 | vapnenac | marble_01 |
 
-Animacije: GSAP 3.13.0 s dodacima ScrollTrigger i SplitText (standardna GSAP licenca), Lenis 1.3.32 (MIT).
+Animacije: GSAP 3.13.0 s dodatkom ScrollTrigger (standardna GSAP licenca), Lenis 1.3.32 (MIT).
