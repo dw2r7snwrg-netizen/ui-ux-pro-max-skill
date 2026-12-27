@@ -330,7 +330,7 @@ const jag=(x,y)=>Math.sin(y*.071+x)*2.2+Math.sin(y*.23+x*3)*1.3+Math.sin(y*.9+x)
 const lay=()=>{
  const h=hero.getBoundingClientRect(),p=hero.querySelector('.pic').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
  cv.width=h.width*d;cv.height=h.height*d;cx.setTransform(d,0,0,d,0,0);cx.fillStyle=cx.strokeStyle=pat;
- const wide=h.width>760,x0=wide?p.left-h.left:0,y0=wide?-20:p.top-h.top,n=Math.ceil((h.width-x0)/(S-8)),bot=h.height-40;
+ const wide=h.width>760,x0=wide?p.left-h.left:0,y0=wide?-20:p.top-h.top,n=Math[wide?'floor':'ceil']((h.width-x0)/(S-8)),bot=h.height-40;
  strips=Array.from({length:n},(_,i)=>({x:h.width-S+6-i*(S-8),a:i%2?bot:y0,b:i%2?y0:bot}));
  const l=strips[n-1];l.a=y0;l.b=y0+(bot-y0)*(wide?.44:.3);if(!wide)l.x=Math.max(l.x,-20);
 };
