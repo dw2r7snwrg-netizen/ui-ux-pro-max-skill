@@ -2,10 +2,10 @@
 # python glas_google.py <glas,glas,...> ; kljuc dodaje mrezni posrednik, ovdje ga nema
 import os,sys,io,json,urllib.error,base64,re,difflib,urllib.request,numpy as np,soundfile as sf,sherpa_onnx as so
 from scipy.signal import resample_poly
-R=["Pukotine na zidu? Ovako ga obnavljamo, od početka do kraja.","Prvo sklonimo namještaj i zaštitimo pod.","Zatim očistimo i zapunimo pukotine.","Cijeli zid gletamo i brusimo, dok ne bude potpuno ravan.","Temeljni premaz veže podlogu, pa se boja jednako upije.","Slijede dva sloja boje.","Nijansu birate vi.","Na kraju očistimo prostor i s vama pregledamo svaki detalj.","Pituro. Ljepota prostora je preciznost izvedbe.","Pošaljite nam poruku i dogovorite pregled."]
+R=["Pukotine na zidu? Ovako ga obnavljamo, od početka do kraja.","Prvo sklonimo namještaj i zaštitimo pod.","Zatim očistimo i zapunimo pukotine.","Cijeli zid gletamo i brusimo, dok ne bude potpuno ravan.","Temeljni premaz veže podlogu, pa se boja jednako upije.","Slijede dva sloja boje.","Nijansu birate vi.","Na kraju očistimo prostor i s vama pregledamo svaki detalj.","Pituro. Ljepota prostora je preciznost izvedbe.","Pošaljite nam poruku i dogovorite procjenu."]
 MODEL='gemini-3.8-flash-tts'; STIL='Iskusan hrvatski majstor koji mirno i prijateljski objašnjava kupcu što radi. Prirodan razgovorni ton, topao glas, bez reklamnog pretjerivanja. Između rečenica kratka stanka.'
 def zovi(tekst,glas,stil=None):
-    b={'contents':[{'role':'user','parts':[{'text':tekst,'speech_metadata':{'style':stil or STIL}}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'languageCode':'hr-HR','voiceConfig':{'prebuiltVoiceConfig':{'voiceName':glas}}}}}
+    b={'contents':[{'role':'user','parts':[{'text':tekst,'speech_metadata':{'style':stil or STIL}} if '3.8' in MODEL else {'text':(stil or STIL)+'\n\nPročitaj samo ovaj tekst:\n'+tekst}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'languageCode':'hr-HR','voiceConfig':{'prebuiltVoiceConfig':{'voiceName':glas}}}}}
     q=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent',json.dumps(b).encode(),{'Content-Type':'application/json','x-goog-api-key':os.environ['GK']})
     try: o=json.load(urllib.request.urlopen(q,timeout=100))
     except urllib.error.HTTPError as e: sys.exit(f"{glas} {e.code} {json.loads(e.read())['error'].get('message','')[:600]}")
