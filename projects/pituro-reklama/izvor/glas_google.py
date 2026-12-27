@@ -35,10 +35,10 @@ def rezi(y,sr,n):
 M='m3/sherpa-onnx-whisper-small/small-'; W=so.OfflineRecognizer.from_whisper(encoder=M+'encoder.int8.onnx',decoder=M+'decoder.int8.onnx',tokens=M+'tokens.txt',language='hr',task='transcribe',num_threads=4)
 def cuj(y,sr): z=np.r_[np.zeros(4800,'f'),resample_poly(y,16000,sr).astype('f'),np.zeros(4800,'f')]; s=W.create_stream(); s.accept_waveform(16000,z); W.decode_stream(s); return s.result.text
 sl=lambda a,b:difflib.SequenceMatcher(None,re.sub(r'\W','',a.lower()),re.sub(r'\W','',b.lower())).ratio()
-STILOVI={'a':STIL,'b':'Opušten razgovor uživo. Hrvat iz Zagreba, iskusan majstor od četrdesetak godina, stoji s kupcem u njegovom dnevnom boravku i priča mu kako će urediti zid. Ne čita i nije spiker: govori napamet, s blagim osmijehom, prirodnim ritmom i tihim udahom između rečenica. Zadnje dvije rečenice kaže s mirnim ponosom.','c':'Topao, prisan i iskren glas, tiho i blizu mikrofona, kao u dokumentarcu o obrtniku. Prirodne promjene tempa i visine, lagani udasi, bez reklamnog tona.'}
+STILOVI={'a':STIL,'b':'Opušten razgovor uživo. Hrvat iz Zagreba, iskusan majstor od četrdesetak godina, stoji s kupcem u njegovom dnevnom boravku i priča mu kako će urediti zid. Ne čita i nije spiker: govori napamet, s blagim osmijehom, prirodnim ritmom i tihim udahom između rečenica. Zadnje dvije rečenice kaže s mirnim ponosom.','c':'Topao, prisan i iskren glas, tiho i blizu mikrofona, kao u dokumentarcu o obrtniku. Prirodne promjene tempa i visine, lagani udasi, bez reklamnog tona.','d':'Iskusan hrvatski majstor mirno i prijateljski objašnjava kupcu što radi. Govori polako i smireno, istim ravnomjernim tempom od prve do zadnje rečenice. Nijednu riječ ne požuruje, svaki slog izgovara do kraja, i kratke rečenice govori jednako polako kao duge. Topao, prirodan razgovorni ton. Između rečenica jasna stanka.','e':'Smiren, topao glas zrelog čovjeka koji ima vremena. Spor, jednolik tempo, oko pet slogova u sekundi, bez ikakvog ubrzavanja na kraju ili u kratkim rečenicama. Prirodan i prisan, kao da priča prijatelju za stolom.'}
 if __name__=='__main__':
     for x in sys.argv[1].split(','):
-        g,_,v=x.partition(':'); ime=g+(v and '_'+v); f=f't/{ime}.wav'
+        g,_,v=x.partition(':'); ime=g+(v and '_'+v); v=v[:1]; f=f't/{ime}.wav'
         if os.path.exists(f): y,sr=sf.read(f,dtype='float32')
         else: y,sr=zovi('\n\n'.join(R),g,STILOVI[v or 'a']); sf.write(f,y,sr)
         K=rezi(y,sr,len(R)); q=[sl(r,cuj(k,sr)) for r,k in zip(R,K)]; print(ime,round(len(y)/sr,1),'s; slicnost',[round(x,2) for x in q],flush=True)
