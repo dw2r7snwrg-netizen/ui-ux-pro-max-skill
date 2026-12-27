@@ -186,6 +186,13 @@ body,.dark,.floor,#kontakt,#isprobaj,.res,#line,#svc li::before{background-size:
 @media(max-width:900px){#room{flex:none;min-height:0;aspect-ratio:1/1.02}#lamp{margin-left:0}}
 @media(max-width:760px){#fab{left:0;right:0;bottom:0;border:0;min-height:60px;font-size:19px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}footer{padding-bottom:90px}#hero .hint{display:none}.row .big{width:100%}#room .tag{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.ph{animation:none}}
+main{overflow-x:clip}.tabs:has(button:only-child){display:none}
+/* prikaz zida: velika slika, izbor ispod nje */
+#try{grid-template-columns:minmax(0,1fr)}#room{flex:none;min-height:0;aspect-ratio:2/1}
+#ctl{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;padding:26px 28px 30px}#ctl>.row{grid-column:1/-1}#ctl .row .btn{flex:1 1 300px}
+#ctl .opts{grid-template-columns:repeat(4,minmax(0,1fr))}#ctl .opts label{flex-direction:column;justify-content:flex-start;gap:7px;padding:8px 6px;text-align:center;font-size:14.5px}
+#ctl .opts i{width:100%;height:54px}
+@media(max-width:900px){#ctl{grid-template-columns:minmax(0,1fr);padding:20px 14px}#stage{position:sticky;top:68px;z-index:4}#room{aspect-ratio:4/3}#room .tag{inset:auto auto 10px 10px;padding:6px 10px}.tabs{padding:8px;gap:6px}.tabs button{padding:8px 11px;font-size:15px}#ctl .opts{gap:6px}#ctl .opts i{height:44px}#ctl .opts label{font-size:13px;padding:6px 4px}}
 </style>
 </head>
 <body>
@@ -226,7 +233,7 @@ body,.dark,.floor,#kontakt,#isprobaj,.res,#line,#svc li::before{background-size:
 </div></section>
 
 <section id="isprobaj" class="band" style="background:url(img/zuta.webp)"><div class="in">
- <div class="head"><h2>Isprobajte zid prije bojanja</h2><p style="color:var(--ink)">Prijeđite preko materijala i boja i zid se odmah mijenja. Isprobajte ga u boravku, spavaćoj sobi ili na fasadi, danju i navečer.</p></div>
+ <div class="head"><h2>Isprobajte zid prije bojanja</h2><p style="color:var(--ink)">Prijeđite preko materijala i boja i zid se odmah mijenja. Klikom zadržite izbor i nazovite za cijenu.</p></div>
  <div id="try"><div id="stage"><div class="tabs" id="tabs" role="group" aria-label="Prostor"></div><div id="room"></div></div>
   <div id="ctl"><fieldset><legend>Materijal</legend><div class="opts" id="mats"></div></fieldset><fieldset><legend>Boja</legend><div class="opts" id="cols"></div></fieldset>
   <div class="row"><a class="btn big" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite za ovaj zid</span></a><button class="btn o" id="use" type="button">Dodajte izbor u upit</button></div></div></div>
@@ -348,12 +355,13 @@ if(!still&&matchMedia('(hover:hover)').matches){const sun=$('sun');hero.addEvent
 addEventListener('pointermove',e=>pt&&brush(e));addEventListener('pointerup',()=>pt=null);addEventListener('pointercancel',()=>pt=null);
 
 /* isprobaj zid */
-const M=[['Glatki zid','glatko',1],['Dekorativna žbuka','zbuka',1],['Fasadna žbuka','gruba',1],['Beton','beton',1],['Cigla','cigla',1],['Prirodni kamen','kamen',1],['Drvena obloga','drvo',1],['Kamene ploče','vapnenac',1]];
+const M=[['Glatki zid','glatko',1],['Dekorativna žbuka','zbuka',1],['Fasadna žbuka','gruba',1.02],['Beton','beton',1.4],['Cigla','cigla',1.73],['Prirodni kamen','kamen',2.14],['Drvena obloga','drvo',3.2],['Kamene ploče','vapnenac',1.36]];
 const C=[['Prirodna',''],['Bijela','#ffffff'],['Topla bijela','#f3e7cd'],['Žuta','#ffc90a'],['Oker','#cf9a35'],['Terakota','#c0694c'],['Plavosiva','#93a3ae'],['Antracit','#56565a']];
 const opt=(a,n,f,k)=>a.map((o,i)=>`<label for="${n}${i}" data-n="${n}" data-i="${i}"><input type="radio" name="${n}" id="${n}${i}" value="${i}" ${i===k?'checked':''}><i style="${f(o)}"></i>${o[0]}</label>`).join('');
 $('mats').innerHTML=opt(M,'mat',o=>`background:url(img/${o[1]}.webp) center/150px`,1);
 $('cols').innerHTML=opt(C,'col',o=>o[1]?'background:'+o[1]:'background:linear-gradient(135deg,#a9492f 0 33%,#8c8c88 33% 66%,#a77b48 66%)',3);
 const R=[['Dnevni boravak','boravak','Dnevni boravak s crnim kaučem, foteljom i biljkom'],['Blagovaonica','blagovaonica','Blagovaonica s okruglim stolom i drvenom komodom'],['Fasada','fasada','Ulaz u kuću s drvenim vratima, prozorom i klupom']];
+const READY=1,EVE=false; /* koliko je prostorija i je li večer spremna */
 const pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
 let cur=0,shownKey='',shownRoom='',wt,demo=null,off=false,turn=0,night=false;
 const room=$('room');
@@ -366,7 +374,7 @@ const wall=async(m,c,fast)=>{
  const rk=cur+'-'+night,key=[rk,m,c].join();if(key===shownKey)return;shownKey=key;const my=++turn,[mn,mt,mb]=M[m],[cn,cc]=C[c],u=src(cur,night,mt),f=src(cur,night,'fg'),newRoom=rk!==shownRoom;
  tag.textContent=cc?`${mn}, ${cn.toLowerCase()}`:mn;
  await Promise.all([get(u),newRoom&&get(f)]);if(my!==turn)return;
- const d=document.createElement('div');d.className='w';d.innerHTML=`<img src="${u}" alt="" style="${cc?`filter:grayscale(1) brightness(${mb})`:''}">${cc?`<b style="background:${cc}"></b>`:''}`;
+ const d=document.createElement('div');d.className='w';d.innerHTML=`<img src="${u}" alt="" style="${cc?`filter:grayscale(1) ${mb>1.2?`contrast(${night?.8:.5}) brightness(${night?mb*.8:(.84/(.43/mb+.25)).toFixed(2)})`:'brightness(1.18)'}`:''}">${cc?`<b style="background:${cc}"></b>`:''}`;
  wt?.progress(1);const old=[...room.querySelectorAll('.w')];room.insertBefore(d,r2);
  if(newRoom){shownRoom=rk;fg.src=f;fg.alt=R[cur][2]+(night?', navečer':', danju')}
  const rm=()=>old.forEach(o=>o.remove());
@@ -377,7 +385,7 @@ const wall=async(m,c,fast)=>{
 const sel=()=>wall(pick('mat'),pick('col'));
 const warm=()=>{const n=night,r=cur;M.forEach(o=>get(src(r,n,o[1])))};
 const space=i=>{cur=i;[...$('tabs').querySelectorAll('[data-r]')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));sel()};
-$('tabs').innerHTML=R.map((o,i)=>`<button type="button" data-r="${i}">${o[0]}</button>`).join('')+'<button type="button" id="lamp" aria-pressed="false">Večer</button>';
+$('tabs').innerHTML=R.slice(0,READY).map((o,i)=>`<button type="button" data-r="${i}">${o[0]}</button>`).join('')+(EVE?'<button type="button" id="lamp" aria-pressed="false">Večer</button>':'');
 const stopDemo=()=>{demo?.kill();off=true};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopDemo();if(b.id==='lamp'){night=!night;b.setAttribute('aria-pressed',night);sel()}else space(+b.dataset.r);warm()};
 $('ctl').addEventListener('change',()=>{stopDemo();sel()});
@@ -405,7 +413,7 @@ const text=()=>{const bad=['name','tel','msg'].filter(i=>{const b=!$(i).value.tr
 $('form').onsubmit=e=>{e.preventDefault();const t=text();if(!t)return;const a=document.createElement('a');a.href='mailto:info@pituro.example?subject='+encodeURIComponent('Upit za radove')+'&body='+encodeURIComponent(t);a.click();st.textContent='Upit se otvara u vašem programu za e-mail. Ako se ne otvori, kopirajte ga.'};
 $('copy').onclick=async()=>{const t=text();if(!t)return;try{await navigator.clipboard.writeText(t);st.textContent='Upit je kopiran.'}catch{st.textContent='Kopiranje nije uspjelo. Označite tekst i kopirajte ga ručno.'}};
 
-const fab=$('fab'),vis=new Map([[hero,true]]),fabIO=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));fab.classList.toggle('on',![...vis.values()].some(Boolean))});[hero,$('kontakt')].forEach(e=>fabIO.observe(e));
+const fab=$('fab'),vis=new Map([[hero,true]]),fabIO=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));fab.classList.toggle('on',![...vis.values()].some(Boolean))});[hero,$('try'),$('kontakt')].forEach(e=>fabIO.observe(e));
 
 /* animacije pri pomicanju; tekst je uvijek vidljiv */
 if(!still){
