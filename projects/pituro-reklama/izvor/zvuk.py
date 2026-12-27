@@ -27,9 +27,9 @@ def ljep(d): n=int(d*SR); q=np.arange(n)/SR; x=bp(rng.normal(size=n),1200,6500)*
 dod(sfx,ljep(.85),F.T1+1.72,.11,.1)
 # spahtla, gleterica, brusilica
 for p,q,a,b in F.SPT: dod(sfx,struganje(b-a+.05,1500,6000,55),a,.20,np.clip(p[0],-.6,.6))
-for x,_,_,a,b in F.GL: dod(sfx,struganje(b-a+.04,700,3600,26),a,.17,np.clip(x,-.7,.7)*.6)
+for x,_,_,a,b in F.GL: dod(sfx,struganje(b-a+.04,500,2200,26),a,.12,np.clip(x,-.7,.7)*.6)
 d=F.t3b1-F.t3b0+.25; n=int(d*SR); q=np.arange(n)/SR; u=np.clip(q/(F.t3b1-F.t3b0),0,1)*2*np.pi*5.5; f=118*(1+.05*np.sin(u)); ph=np.cumsum(f)/SR
-mot=sum(np.sin(2*np.pi*k*ph+k)*w for k,w in((1,.5),(2,.4),(3,.22),(5,.12),(8,.08)))*.35+bp(rng.normal(size=n),900,5200)*(.55+.25*np.sin(u)); dod(sfx,mot/np.abs(mot).max()*env(n,.18,.25),F.t3b0-.05,.15)
+mot=sum(np.sin(2*np.pi*k*ph+k)*w for k,w in((1,.5),(2,.4),(3,.22),(5,.12),(8,.08)))*.35+bp(rng.normal(size=n),900,5200)*(.55+.25*np.sin(u)); dod(sfx,mot/np.abs(mot).max()*env(n,.18,.25),F.t3b0-.05,.115)
 # valjak
 def valj(d,sj): n=int(d*SR); q=np.arange(n)/SR/d; v=np.sin(np.pi*q)**.7; ph=np.cumsum(9+20*v)/SR; x=bp(rng.normal(size=n),420,2600); st=bp(rng.normal(size=n),2500,7000)*.35; return (x/np.abs(x).max()+st/np.abs(st).max()*.35)*(.62+.38*np.sin(2*np.pi*ph))*v
 for tr,g in((F.TE,.15),(F.B1,.17),(F.B2,.17)):
@@ -58,10 +58,11 @@ while st+i*bar<F.TR:
     i+=1
 ir=rng.normal(size=(int(1.1*SR),2))*np.exp(-np.arange(int(1.1*SR))/SR/.26)[:,None]; ir=np.c_[lp(ir[:,0],5000),lp(ir[:,1],5000)]; ir/=np.sqrt((ir**2).sum(0))
 jeka=lambda x,m: x+m*np.c_[fftconvolve(x[:,0],ir[:,0])[:N],fftconvolve(x[:,1],ir[:,1])[:N]]
-mus=jeka(mus,.22); sfx=jeka(sfx,.10); mus*=np.minimum(1,t/.4)[:,None]*np.clip((F.TR-t)/1.4,0,1)[:,None]
-v,_=sf.read('glas.wav'); v=np.r_[v,np.zeros(max(0,N-len(v)))][:N]; v=hp(v,85); v=v+.35*bp(v,2200,5200); 
-e=np.sqrt(lp(v**2,12,1).clip(1e-9)); thr=.07; v=v*np.minimum(1,(np.maximum(e,1e-4)/thr)**(-.45)); v/=np.sqrt((v[np.abs(v)>.02]**2).mean())
-g=lp((np.abs(v)>.12).astype(float),3,1).clip(0,1); duck=1-.52*np.clip(g*2.4,0,1)
+sfx=np.c_[lp(sfx[:,0],4200,1),lp(sfx[:,1],4200,1)]; mus=jeka(mus,.22); sfx=jeka(sfx,.10); mus*=np.minimum(1,t/.4)[:,None]*np.clip((F.TR-t)/1.4,0,1)[:,None]
+v,_=sf.read('glas.wav'); v=np.r_[v,np.zeros(max(0,N-len(v)))][:N]; v=hp(v,70); v=v+.10*bp(v,2500,5500); 
+e=np.sqrt(lp(v**2,12,1).clip(1e-9)); thr=.07; v=v*np.minimum(1,(np.maximum(e,1e-4)/thr)**(-.28)); v/=np.sqrt((v[np.abs(v)>.02]**2).mean())
+g=lp((np.abs(v)>.12).astype(float),3,1).clip(0,1); duck=1-.62*np.clip(g*2.4,0,1)
 rm=lambda x:np.sqrt((x**2).mean()); mus*=.030/rm(mus); 
-mix=v[:,None]*.135+mus*duck[:,None]+sfx*.62*(1-.35*np.clip(g*2.4,0,1))[:,None]
+ir2=rng.normal(size=(int(.28*SR),2))*np.exp(-np.arange(int(.28*SR))/SR/.055)[:,None]; ir2=np.c_[bp(ir2[:,0],250,4500),bp(ir2[:,1],250,4500)]; ir2/=np.sqrt((ir2**2).sum(0)); vs=np.c_[v,v]+.085*np.c_[fftconvolve(v,ir2[:,0])[:N],fftconvolve(v,ir2[:,1])[:N]]
+mix=vs*.148+mus*duck[:,None]+sfx*.62*(1-.68*np.clip(g*2.4,0,1))[:,None]
 print('glas',.135,'glazba',round(rm(mus),4),'efekti',round(rm(sfx*.62),4),'vrh',np.abs(mix).max()); sf.write('mix.wav',np.tanh(mix*1.1)/1.1,SR,subtype='PCM_24'); 

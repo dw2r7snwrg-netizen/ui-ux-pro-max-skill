@@ -19,14 +19,14 @@
 
 ## Objava
 
-Glas je umjetan (AI). Pri objavi na Instagramu uključite oznaku za AI sadržaj; to traži i licenca glasa.
+Glas je umjetan (AI). Pri objavi na Instagramu uključite oznaku za AI sadržaj.
 
 ## Izvori
 
 - Zidovi, pod, biljka, svjetiljka i vaza: [Poly Haven](https://polyhaven.com) i paket `fitout-assets`, CC0.
 - Soba, kauč, stol, slike i alati: vlastiti 3D modeli, Blender (Cycles).
-- Glas: [Supertonic 3](https://github.com/supertone-inc/supertonic), kod MIT, model OpenRAIL-M (dopuštena komercijalna upotreba uz ograničenja iz licence).
+- Glas: Google Gemini 3.8 Flash TTS, glas Umbriel, hrvatski (umjetan glas).
 - Glazba i zvukovi: sintetizirani u `izvor/zvuk.py`, bez tuđih snimki.
 - Slova: Barlow i Archivo, SIL Open Font License.
 
-`izvor/` sadrži skripte kojima je video izrađen: `soba.py` i `alati.py` (3D slike), `glas.py`, `plan.py` (vremena), `natpisi.cjs`, `film.py` (sastavljanje), `zvuk.py`, `sve.sh`.
+`izvor/` sadrži skripte kojima je video izrađen: `soba.py` i `alati.py` (3D slike), `glas_google.py` (ključ čita iz varijable `GK`), `plan.py` (vremena), `natpisi.cjs`, `film.py` (sastavljanje), `zvuk.py`, `sve.sh`.
