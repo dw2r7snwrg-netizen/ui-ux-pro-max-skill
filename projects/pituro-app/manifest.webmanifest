@@ -1,0 +1,16 @@
+{
+  "name": "Pituro aplikacija",
+  "short_name": "Pituro",
+  "description": "Upiti, poslovi, kalendar i ljudi firme Pituro.",
+  "lang": "hr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbc80c",
+  "theme_color": "#141412",
+  "icons": [
+    {"src": "icons/192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maska.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
