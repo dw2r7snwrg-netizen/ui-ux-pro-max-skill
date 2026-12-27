@@ -41,7 +41,7 @@ header .btn{min-height:44px;padding:8px 20px;white-space:nowrap}
 #bar{position:absolute;left:0;bottom:-4px;width:100%;height:4px;background:var(--y);transform:scaleX(0);transform-origin:0 0}
 
 /* hero */
-#hero{position:relative;overflow:hidden;min-height:min(760px,calc(100svh - 68px));display:grid;user-select:none;cursor:crosshair}
+#hero{position:relative;overflow:hidden;min-height:min(760px,calc(100svh - 68px));display:grid;user-select:none;-webkit-user-select:none;cursor:crosshair}
 #hero canvas{position:absolute;inset:0;width:100%;height:100%}
 #hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;pointer-events:none}
 #hero .txt{padding-block:56px 130px}#hero .txt a{pointer-events:auto}
@@ -216,6 +216,12 @@ footer{padding-top:160px}footer b{margin-bottom:44px}
 @media(max-width:900px){#lay li>div:last-child{min-height:0}#lay li{align-items:flex-end}#ctl .opts label{font-size:14px}}
 @media(max-width:760px){.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft>div:first-child{grid-column:1/-1}.head p,#hero p{font-size:18px}}
 #hero .floor{height:130px}@media(max-width:760px){#hero .floor{height:82px}}
+/* hvatište prati valjak; samo ono na dodir zaustavlja pomicanje stranice */
+#grab{position:absolute;left:0;top:0;width:0;height:0;z-index:1}#grab i{position:absolute;cursor:grab;touch-action:none}
+#grab i:first-child{left:0;top:4px;width:190px;height:128px}#grab i:last-child{left:56px;top:132px;width:78px;height:640px}
+#hero.held,#hero.held *{cursor:grabbing!important}
+#hero .in{z-index:2}
+#roller{will-change:transform;transition:filter .15s}#hero.held #roller{filter:brightness(1.07) saturate(1.08)}
 </style>
 </head>
 <body>
@@ -232,10 +238,11 @@ footer{padding-top:160px}footer b{margin-bottom:44px}
 <main>
 <section id="hero">
  <canvas id="cv" aria-hidden="true"></canvas><div id="sun"></div>
- <img id="roller" src="img/valjak.webp" width="200" height="760" alt="">
+ <img id="roller" src="img/valjak.webp" width="200" height="760" alt="" draggable="false">
+ <div id="grab" aria-hidden="true"><i></i><i></i></div>
  <div class="floor"></div>
  <img id="props" src="img/ljestve.webp" width="1080" height="1150" alt="Drvene skale i kanta žute boje Pituro">
- <p class="hint">Povucite po zidu i bojajte sami.</p>
+ <p class="hint">Primite valjak i bojite zid.</p>
  <div class="in">
   <div class="txt"><h1>Ljepota prostora <span>je preciznost izvedbe</span></h1>
   <p>Pituro izvodi soboslikarske radove: pripremamo, gletamo i bojimo zidove i stropove u stambenim i poslovnim prostorima. Opseg radova i ponudu određujemo nakon pregleda prostora.</p>
@@ -365,24 +372,52 @@ const lay=()=>{
  const l=strips[n-1];l.a=y0;l.b=y0+(bot-y0)*(wide?.44:.3);if(!wide)l.x=Math.max(l.x,-20);
 };
 const fill=(s,y1,y2)=>{const lo=Math.min(y1,y2),hi=Math.max(y1,y2);for(let y=Math.floor(lo/2)*2;y<hi;y+=2){const l=jag(s.x,y),r=jag(s.x+9,y);cx.fillRect(s.x+l,y,S-l+r,2)}};
-const place=(x,y)=>{rol.style.transform=`translate(${x-20}px,${y-40}px)`};
+const grab=$('grab'),pos={x:0,y:0};
+const place=(x,y)=>{pos.x=x;pos.y=y;rol.style.transform=grab.style.transform=`translate3d(${x-20}px,${y-40}px,0)`};
 let drops=0;const drip=(x,y)=>{if(still||drops>14||Math.random()>.12)return;drops++;const d=document.createElement('div'),k=3+Math.random()*6;d.className='drop';d.style.width=d.style.height=k+'px';hero.append(d);
  gsap.fromTo(d,{x:x+Math.random()*S,y},{x:'+='+(Math.random()*90-45),y:hero.clientHeight-30,duration:.5+Math.random()*.5,ease:'power2.in',onComplete(){d.remove();drops--}})};
 const done=()=>{lay();strips.forEach(s=>fill(s,s.a,s.b));const l=strips.at(-1);place(l.x,l.b);busy=false};
 const start=()=>{
  pat=cx.createPattern(img,'repeat');pat.setTransform(new DOMMatrix().scale(.5));if(still)return done();
- lay();run=gsap.timeline({onComplete(){busy=false}});
+ lay();run=gsap.timeline({onComplete(){busy=false;if(pt)hold()}});
  strips.forEach((s,i)=>{const o={y:s.a};let last=s.a;
   run.to(o,{y:s.b,duration:i===strips.length-1?.8:.62,ease:'power1.inOut',onUpdate(){fill(s,last,o.y);last=o.y;place(s.x,o.y);drip(s.x,o.y)}},i?'>.04':.25)});
 };
 img.onload=()=>Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]).then(start);img.src='img/zuta.webp';
-let hw=innerWidth;const heroRO=new ResizeObserver(()=>{if(!pat||innerWidth===hw)return;hw=innerWidth;run?.kill();done()});heroRO.observe(hero);
-let pt=null;
-hero.addEventListener('pointerdown',e=>{if(e.button||busy||e.target.closest('a'))return;pt=e;brush(e)});
-const brush=e=>{const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top;cx.lineWidth=S;cx.lineCap='butt';cx.beginPath();
- const px=pt.clientX-h.left,py=pt.clientY-h.top,n=Math.max(1,Math.hypot(x-px,y-py)/12);for(let i=0;i<=n;i++){const a=px+(x-px)*i/n-S/2,b=py+(y-py)*i/n;fill({x:a},b-19,b+19)}place(x-S/2,y);drip(x-S/2,y);pt=e};
+let hw=innerWidth;const heroRO=new ResizeObserver(()=>{if(!pat||innerWidth===hw)return;hw=innerWidth;run?.kill();aim=null;done()});heroRO.observe(hero);
+/* Upravljanje: valjak glatko prati pokazivač, a trag se crta jednom po sličici. */
+let pt=null,box,aim=null,off0=[0,0];
+const R0=19;
+const stroke=(x0,y0,x1,y1)=>{
+ /* obris između dva položaja valjka (konveksna ovojnica dvaju pravokutnika) */
+ const [a,b]=x0<=x1?[[x0,y0],[x1,y1]]:[[x1,y1],[x0,y0]],dn=b[1]>=a[1],l=a[0]+3,rr=a[0]+S-3,l2=b[0]+3,r2=b[0]+S-3;
+ cx.beginPath();
+ (dn?[[l,a[1]-R0],[rr,a[1]-R0],[r2,b[1]-R0],[r2,b[1]+R0],[l2,b[1]+R0],[l,a[1]+R0]]:[[l,a[1]-R0],[l2,b[1]-R0],[r2,b[1]-R0],[r2,b[1]+R0],[rr,a[1]+R0],[l,a[1]+R0]]).forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));
+ cx.closePath();cx.fill();
+ if(Math.abs(x1-x0)<6)fill({x:x1},y0-R0,y1+R0);else fill({x:x1},y1-R0,y1+R0)};
+const at=e=>[e.clientX-box.left,e.clientY-box.top];
+const lim=(x,y)=>[Math.max(-S*.5,Math.min(box.width-S*.5,x)),Math.max(R0,Math.min(box.height-40,y))];
+let raf=0;
+const tick=()=>{raf=0;if(!aim||busy)return;
+ const k=still?1:.42,dx=aim[0]-pos.x,dy=aim[1]-pos.y,end=Math.hypot(dx,dy)<.4,nx=end?aim[0]:pos.x+dx*k,ny=end?aim[1]:pos.y+dy*k,ox=pos.x,oy=pos.y;
+ stroke(ox,oy,nx,ny);place(nx,ny);if(Math.hypot(nx-ox,ny-oy)>7)drip(nx,ny);
+ if(!end||pt)raf=requestAnimationFrame(tick);else aim=null};
+const go=()=>{raf||=requestAnimationFrame(tick)};
+const hold=()=>{const [x,y]=at(pt),onRoller=pt.target.closest('#grab');off0=onRoller?[pos.x-x,pos.y-y]:[-S/2,0];aim=lim(x+off0[0],y+off0[1]);go()};
+hero.addEventListener('pointerdown',e=>{if(e.button||pt||e.target.closest('a'))return;
+ if(e.pointerType!=='mouse'&&!e.target.closest('#grab'))return tap=[e.clientX,e.clientY,e.pointerId];
+ box=hero.getBoundingClientRect();pt=e;hero.classList.add('held');try{hero.setPointerCapture(e.pointerId)}catch{}
+ if(!busy)hold()});
+/* dodir zida izvan valjka: valjak dođe do prsta, a povlačenje i dalje pomiče stranicu */
+let tap=null;
+hero.addEventListener('pointerup',e=>{if(!tap||tap[2]!==e.pointerId)return;const t=tap;tap=null;if(busy||Math.hypot(e.clientX-t[0],e.clientY-t[1])>10)return;box=hero.getBoundingClientRect();const [x,y]=at(e);aim=lim(x-S/2,y);go()});
+hero.addEventListener('pointermove',e=>{if(!pt||e.pointerId!==pt.pointerId)return;
+ if(busy){pt={clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,target:pt.target};return}
+ const [x,y]=at(e);aim=lim(x+off0[0],y+off0[1]);go()});
+const drop=e=>{if(pt&&e.pointerId===pt.pointerId){pt=null;hero.classList.remove('held')}if(e.type==='pointercancel')tap=null};
+hero.addEventListener('pointerup',drop);hero.addEventListener('pointercancel',drop);hero.addEventListener('lostpointercapture',drop);
+addEventListener('scroll',()=>{if(pt)box=hero.getBoundingClientRect()},{passive:true});
 if(!still&&matchMedia('(hover:hover)').matches){const sun=$('sun');hero.addEventListener('pointermove',e=>{const h=hero.getBoundingClientRect();sun.style.opacity=1;sun.style.transform=`translate(${e.clientX-h.left}px,${e.clientY-h.top}px)`});hero.addEventListener('pointerleave',()=>sun.style.opacity=0)}
-addEventListener('pointermove',e=>pt&&brush(e));addEventListener('pointerup',()=>pt=null);addEventListener('pointercancel',()=>pt=null);
 
 /* isprobaj zid */
 const M=[['Glatki zid','glatko',1],['Dekorativna žbuka','zbuka',1],['Gruba žbuka','gruba',1.02],['Beton','beton',1.4],['Cigla','cigla',1.73],['Prirodni kamen','kamen',2.14],['Drvena obloga','drvo',3.2],['Kamene ploče','vapnenac',1.36]];
