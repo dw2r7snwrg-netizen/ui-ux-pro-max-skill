@@ -5,6 +5,9 @@ export const DANI = ['pon', 'uto', 'sri', 'čet', 'pet', 'sub', 'ned'];
 export const DANI_PUNO = ['Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota', 'Nedjelja'];
 export const MJESECI = ['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'];
 
+const MJESECA = ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'];
+export const dugiDan = iso => `${+iso.slice(8)}. ${MJESECA[+iso.slice(5, 7) - 1]}`;
+
 export const danas = () => { const d = new Date(); return `${d.getFullYear()}-${n(d.getMonth() + 1)}-${n(d.getDate())}` };
 export const ispravan = iso => /^\d{4}-\d\d-\d\d$/.test(iso || '') && !isNaN(u(iso)) && u(iso).toISOString().slice(0, 10) === iso;
 export const dodajDane = (iso, k) => { const d = u(iso); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10) };

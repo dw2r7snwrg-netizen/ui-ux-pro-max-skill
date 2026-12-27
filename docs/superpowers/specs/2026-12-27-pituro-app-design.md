@@ -10,7 +10,7 @@ posjetiteljev e-mail i ništa ne sprema. Firma treba jedno mjesto na kojem svi v
 - Upiti stižu s obrasca na stranici ili se upisuju ručno; jednim dodirom upit postaje posao.
 - Posao: klijent, telefon, adresa, opis, datumi od/do, ljudi, status (dogovoreno, u tijeku, gotovo).
   Dodir na telefon zove, dodir na adresu otvara kartu.
-- Kalendar: tjedan i mjesec, s poslovima i ljudima; upozorenje kad je netko isti dan na dva posla.
+- Kalendar: tjedan i mjesec, s poslovima i ljudima; zauzeta osoba ne može se dodati na drugi posao tih dana.
 - Ljudi: dodaju se e-mailom i sami postave lozinku. Uklonjena osoba odmah gubi pristup, a stari poslovi ostaju.
 - Radi na mobitelu i računalu, dodaje se na početni zaslon. **Nitko ne treba Claude račun ni App Store.**
 
@@ -31,7 +31,8 @@ Cijene, računi, radni sati, obavijesti na mobitel, više firmi u jednoj aplikac
 ## Uloge (vlasnik je odobrio da poslove mijenjaju samo on i ovlaštene osobe)
 | | Vlasnik | Voditelj | Radnik |
 |---|---|---|---|
-| Vidi upite, poslove, kalendar, ljude | da | da | da |
+| Vidi upite, sve poslove i raspored | da | da | ne, vidi samo svoje poslove |
+| Bira prikaz (tjedan ili mjesec) i gleda kao radnik | da | ne | ne |
 | Dodaje i mijenja upite i poslove | da | da | ne |
 | Označava posao gotovim | da | da | da (može poništiti svoju oznaku) |
 | Dodaje i uklanja ljude, mijenja uloge | da | ne | ne |
@@ -45,3 +46,10 @@ Cijene, računi, radni sati, obavijesti na mobitel, više firmi u jednoj aplikac
 - Bez okvira i bez koraka izgradnje: obični moduli, a Firebase SDK je u projektu, ne s CDN-a.
 - Dok nema Firebase postavki, aplikacija radi s jasno označenim oglednim podacima.
 - Izgled: bijela, žuta i crna, Barlow + Source Sans 3, kao na stranici.
+
+## Izmjene po dogovoru s vlasnikom (28. 12. 2026.)
+- Žuto zaglavlje, crni glavni gumbi. Boja u kalendaru je osoba, a ne status.
+- Kalendar i poslovi su jedan pogled, Raspored. Popis svih poslova otvara se povećalom.
+- Radnik ima samo svoj popis (danas, sutra, kasnije). Isto ograničenje čuva baza.
+- Status slijedi iz datuma; ručno se označava samo „gotovo”. Gotov posao oslobađa ljude.
+- Zauzetost provjerava obrazac. Ako dvoje ljudi u istom trenutku spremi istu osobu, raspored to označi crveno.

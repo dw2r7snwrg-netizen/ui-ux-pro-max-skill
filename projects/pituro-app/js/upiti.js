@@ -8,17 +8,18 @@ const upit = (ctx, u) => {
   const mail = jeEmail(u.kontakt), tel = !mail && telLink(u.kontakt), novi = u.status === 'novi', stav = status => ctx.spremiste.izmijeni('upiti', u.id, {status});
   return h('article.upit' + (novi ? '' : '.rijesen'), h('header', h('h3', u.ime), h('small', `${u.izvor === 'stranica' ? 'Sa stranice' : 'Upisano ručno'}, ${vrijeme(u.nastao)}`)),
     u.opis && h('p.opis', u.opis),
-    h('div.akcije', mail ? h('a.gumb', {href: 'mailto:' + encodeURIComponent(u.kontakt.trim()).replace('%40', '@')}, ik('mail'), u.kontakt) : tel ? h('a.gumb.crni', {href: tel}, ik('telefon'), u.kontakt) : h('span', u.kontakt),
-      novi && ctx.moze('uredi') && [h('a.gumb.zuti', {href: '#upiti--pretvori--' + encodeURIComponent(u.id)}, 'Pretvori u posao'),
+    h('div.akcije', mail ? h('a.gumb', {href: 'mailto:' + encodeURIComponent(u.kontakt.trim()).replace('%40', '@')}, ik('mail'), u.kontakt) : tel ? h('a.gumb', {href: tel}, ik('telefon'), u.kontakt) : h('span', u.kontakt),
+      novi && [h('a.gumb.glavni', {href: '#upiti--pretvori--' + encodeURIComponent(u.id)}, 'Pretvori u posao'),
         h('button.gumb.tekst', {type: 'button', onclick: () => prati(stav('odbijen'), 'Upit je odbijen.', {akcija: 'Poništi', radi: () => prati(stav('novi'), 'Upit je vraćen.')})}, 'Odbij')],
       !novi && h('span.ishod', u.status === 'posao' ? 'Postao je posao' : 'Odbijen'),
-      u.status === 'odbijen' && ctx.moze('uredi') && h('button.gumb.tekst', {type: 'button', onclick: () => prati(stav('novi'), 'Upit je vraćen.')}, ik('vrati'), 'Vrati')));
+      u.status === 'odbijen' && h('button.gumb.tekst', {type: 'button', onclick: () => prati(stav('novi'), 'Upit je vraćen.')}, ik('vrati'), 'Vrati')));
 };
 
 export const upiti = ctx => {
   const svi = [...ctx.stanje.upiti].sort((a, b) => b.nastao - a.nastao), novi = svi.filter(u => u.status === 'novi'), stari = svi.filter(u => u.status !== 'novi');
   return [
-    ctx.zaglavlje('Upiti', ctx.moze('uredi') && h('a.gumb.zuti', {href: '#upiti--novi-upit'}, ik('plus'), 'Novi upit')),
+    ctx.zaglavlje('Upiti', {pod: novi.length ? `Novih: ${novi.length}` : 'Sve je riješeno'}),
+    h('div.traka', h('a.gumb.glavni', {href: '#upiti--novi-upit'}, ik('plus'), 'Novi upit')),
     h('div.popis', novi.length ? novi.map(u => upit(ctx, u)) : h('p.prazno.veliko', 'Nema novih upita. Upiti sa stranice pojavit će se ovdje sami.')),
     stari.length > 0 && h('details', {'data-o': 'stari'}, h('summary', `Riješeni (${stari.length})`), h('div.popis', stari.map(u => upit(ctx, u))))
   ];
@@ -34,5 +35,5 @@ export const upitObrazac = ctx => {
     poslano = true;
     prati(ctx.spremiste.novi('upiti', {ime: d.ime, kontakt: d.kontakt, opis: d.opis, status: 'novi', izvor: 'rucno'}), 'Upit je dodan.'); ctx.zatvori();
   }}, polje('Ime i prezime', 'ime', {autocomplete: 'off', maxlength: 120}), polje('Telefon ili e-mail', 'kontakt', {autocomplete: 'off', maxlength: 120}), polje('Opis radova', 'opis', {redova: 5, maxlength: 4000}));
-  return {naslov: 'Novi upit', sadrzaj: f, obrazac: true, dno: [h('button.gumb.zuti', {type: 'submit', form: 'obrazac'}, 'Spremi'), h('button.gumb', {type: 'button', onclick: ctx.zatvori}, 'Odustani')]};
+  return {naslov: 'Novi upit', sadrzaj: f, obrazac: true, dno: [h('button.gumb.glavni', {type: 'submit', form: 'obrazac'}, 'Spremi'), h('button.gumb', {type: 'button', onclick: ctx.zatvori}, 'Odustani')]};
 };

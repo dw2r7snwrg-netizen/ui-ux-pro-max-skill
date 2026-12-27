@@ -16,7 +16,7 @@ export const prijava = sp => {
   const odjava = () => gumb('Odjava', () => sp.odjava(), '.tekst');
 
   const ulaz = () => {
-    const g = h('button.gumb.zuti', nov ? 'Izradi lozinku' : 'Prijavi se');
+    const g = h('button.gumb.glavni', nov ? 'Izradi lozinku' : 'Prijavi se');
     const loz = polje('Lozinka', 'lozinka', {vrsta: 'password', autocomplete: nov ? 'new-password' : 'current-password', savjet: nov ? 'Najmanje 8 znakova.' : null});
     const vidi = h('label.vidi', h('input', {type: 'checkbox', onchange: e => { loz.querySelector('input').type = e.target.checked ? 'text' : 'password' }}), 'Prikaži lozinku');
     const f = h('form', {novalidate: true, onsubmit: async e => {
@@ -33,16 +33,16 @@ export const prijava = sp => {
       !nov && gumb('Zaboravljena lozinka', async () => { const m = f.elements.email.value.trim().toLowerCase(); if (!jeEmail(m)) return pokaziGreske(f, {email: 'Prvo upišite svoj e-mail.'}); await sp.zaboravljena(m); poruka('Ako taj e-mail ima račun, poslali smo poveznicu za novu lozinku.') }, '.tekst')];
   };
   const prvi = () => {
-    const g = h('button.gumb.zuti', 'Postavi firmu');
+    const g = h('button.gumb.glavni', 'Postavi firmu');
     const f = h('form', {novalidate: true, onsubmit: async e => { e.preventDefault(); const ime = podaci(f).ime.trim(); if (!ime) return pokaziGreske(f, {ime: 'Upišite ime.'}); await radi(g, () => sp.postaniVlasnik(ime))() }}, polje('Vaše ime i prezime', 'ime', {autocomplete: 'name', maxlength: 120}), g);
     return [h('h1', 'Postavite firmu'), h('p', 'Aplikacija je prazna, a vi ste prva osoba u njoj. Postajete vlasnik i jedini dodajete i uklanjate ljude.'), f, odjava()];
   };
   const EKRANI = {
     odjavljen: ulaz, prvi,
     potvrda: s => [h('h1', 'Potvrdite e-mail'), h('p', 'Poslali smo poruku na ', h('b', s.email), '. Otvorite poveznicu iz nje, pa se vratite ovamo. Ako je nema, pogledajte neželjenu poštu.'),
-      gumb('Potvrdio sam, nastavi', async () => { if (!await sp.potvrdi()) poruka('E-mail još nije potvrđen.', {greska: true}) }, '.zuti'), gumb('Pošalji ponovno', async () => { await sp.ponovnoPosalji(); poruka('Poruka je ponovno poslana.') }), odjava()],
-    'nema-pristupa': s => [h('h1', 'Nemate pristup'), h('p', 'E-mail ', h('b', s.email), ' nije na popisu ljudi u firmi. Zamolite vlasnika da vas doda.'), gumb('Provjeri ponovno', async () => location.reload(), '.zuti'), odjava()],
-    greska: () => [h('h1', 'Veza nije uspjela'), h('p', 'Provjerite internet pa pokušajte ponovno.'), gumb('Pokušaj ponovno', async () => location.reload(), '.zuti'), odjava()],
+      gumb('Potvrdio sam, nastavi', async () => { if (!await sp.potvrdi()) poruka('E-mail još nije potvrđen.', {greska: true}) }, '.glavni'), gumb('Pošalji ponovno', async () => { await sp.ponovnoPosalji(); poruka('Poruka je ponovno poslana.') }), odjava()],
+    'nema-pristupa': s => [h('h1', 'Nemate pristup'), h('p', 'E-mail ', h('b', s.email), ' nije na popisu ljudi u firmi. Zamolite vlasnika da vas doda.'), gumb('Provjeri ponovno', async () => location.reload(), '.glavni'), odjava()],
+    greska: () => [h('h1', 'Veza nije uspjela'), h('p', 'Provjerite internet pa pokušajte ponovno.'), gumb('Pokušaj ponovno', async () => location.reload(), '.glavni'), odjava()],
     ucitavanje: s => [h('p.ceka', {role: 'status'}, s.bezSignala ? 'Nema interneta. Čekam vezu…' : 'Učitavanje…')]
   };
   const stvori = s => {

@@ -44,10 +44,11 @@ export const baza = ({emulator, ...postavke}) => {
     postaniVlasnik(ime) {
       const b = F.writeBatch(db);
       b.set(zapis('firma', 'vlasnik'), {uid: auth.currentUser.uid});
-      b.set(zapis('ljudi', mail()), {ime, telefon: '', uloga: 'vlasnik', aktivan: true});
+      b.set(zapis('ljudi', mail()), {ime, telefon: '', uloga: 'vlasnik', aktivan: true, boja: 'crna'});
       return b.commit();
     },
-    slusaj: (z, f, greska) => F.onSnapshot(zbirka(z), s => f(s.docs.map(d => { const x = d.data({serverTimestamps: 'estimate'}); return {...x, id: d.id, nastao: x.nastao?.toMillis?.() ?? 0} })), greska),
+    /** `samo` je e-mail radnika: baza mu ionako ne da tuđe poslove, pa se traže samo njegovi. */
+    slusaj: (z, f, greska, samo) => F.onSnapshot(samo ? F.query(zbirka(z), F.where('ljudi', 'array-contains', samo)) : zbirka(z), s => f(s.docs.map(d => { const x = d.data({serverTimestamps: 'estimate'}); return {...x, id: d.id, nastao: x.nastao?.toMillis?.() ?? 0} })), greska),
     async novi(z, x, id) {
       if (z === 'ljudi') { await F.setDoc(zapis(z, id), x); return id }
       return (await F.addDoc(zbirka(z), {...x, nastao: F.serverTimestamp()})).id;

@@ -1,5 +1,6 @@
 // Gradnja sučelja. Tekst uvijek ide kao tekstualni čvor, pa podaci iz baze ne mogu postati HTML.
 import {ikona} from './ikone.js';
+import {bojaZa} from './pravila.js';
 const SVOJSTVA = new Set(['value', 'checked', 'disabled', 'selected', 'open']);
 const jeDijete = x => x == null || typeof x !== 'object' || x instanceof Node || Array.isArray(x);
 
@@ -16,6 +17,9 @@ export const h = (sel, ...a) => {
   return e;
 };
 export const ik = ikona;
+/** Osoba je svugdje ista boja i isto slovo. */
+export const krug = o => h('span.krug', {style: `--c:${bojaZa(o).hex}`, 'aria-hidden': 'true'}, [...(o?.ime || '?').trim()][0]?.toLocaleUpperCase('hr'));
+export const osobe = (ctx, popis) => h('span.tko', popis.length ? popis.map(id => h('span.oso', krug(ctx.osoba(id)), ctx.ime(id).split(' ')[0])) : 'Nitko nije dodijeljen');
 
 /** Otvoreni prozor prekriva i isključuje sve iza sebe, pa poruke tada moraju biti u njemu. */
 const mjesto = document.getElementById('poruke');

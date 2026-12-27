@@ -10,23 +10,25 @@ const nova = async (w = 390, h = 844) => {
   const p = await b.newPage({viewport: {width: w, height: h}, hasTouch: w < 700, reducedMotion: 'reduce'});
   p.setDefaultTimeout(4000);
   p.on('pageerror', e => greske.push(e.message)); p.on('console', m => m.type() === 'error' && greske.push(m.text()));
-  await p.goto(posl.url); await p.getByRole('heading', {name: 'Kalendar', level: 1}).waitFor();
+  await p.goto(posl.url); await p.getByRole('navigation').waitFor();
   return p;
 };
 const test = async (ime, f) => { try { await f(); ok++; console.log('ok   ' + ime) } catch (e) { lose++; console.log('PAD  ' + ime + '\n     ' + String(e.message).split('\n').slice(0, 6).join('\n     ')) } };
 const nav = (p, ime) => p.getByRole('navigation').getByRole('link', {name: ime}).click();
+const sviPoslovi = async p => { await p.getByRole('link', {name: 'Traži po svim poslovima'}).click(); await p.getByRole('heading', {name: 'Svi poslovi', level: 1}).waitFor() };
+const clan = (p, ime) => p.locator('dialog .ekipa label').filter({hasText: ime});
 const D = danas();
 
 await Promise.all([
   test('ogledni podaci su jasno označeni', async () => { const p = await nova(); await p.getByText('Ogledna verzija').waitFor(); await p.close() }),
-  test('novi posao dvostrukim dodirom: jedan posao, vidi se u kalendaru', async () => {
+  test('novi posao dvostrukim dodirom: jedan posao, vidi se u rasporedu', async () => {
     const p = await nova();
     await p.getByRole('link', {name: 'Novi posao'}).click();
     await p.getByLabel('Klijent').fill('Proba Probić'); await p.getByLabel('Početak').fill(D);
     await p.getByRole('button', {name: 'Spremi'}).dblclick();
     await p.locator('dialog').waitFor({state: 'detached'});
     assert.equal(await p.getByRole('link', {name: /Proba Probić/}).count(), 1);
-    await nav(p, 'Poslovi'); await p.getByRole('heading', {name: 'Poslovi', level: 1}).waitFor();
+    await sviPoslovi(p);
     assert.equal(await p.getByRole('link', {name: /Proba Probić/}).count(), 1);
     await p.close();
   }),
@@ -42,15 +44,29 @@ await Promise.all([
     assert.equal(await p.getByLabel('Kraj').getAttribute('aria-invalid'), 'true');
     await p.close();
   }),
-  test('sukob termina se ispiše čim se odabere osoba', async () => {
+  test('zauzeta osoba se ne može odabrati, ni promjenom dana', async () => {
     const p = await nova();
-    for (const k of ['Prvi klijent', 'Drugi klijent']) {
-      await p.getByRole('link', {name: 'Novi posao'}).click();
-      await p.getByLabel('Klijent').fill(k); await p.getByLabel('Početak').fill('2031-05-06');
-      await p.locator('dialog .osobe label').filter({hasText: 'Marko'}).click();
-      if (k[0] === 'D') await p.getByText(/Marko.*Prvi klijent/).waitFor(); else assert.equal(await p.getByText(/već je na poslu/).count(), 0);
-      await p.getByRole('button', {name: 'Spremi'}).click(); await p.locator('dialog').waitFor({state: 'detached'});
-    }
+    await p.getByRole('link', {name: 'Novi posao'}).click(); await p.getByLabel('Klijent').fill('Drugi posao');
+    assert.equal(await p.getByLabel('Početak').inputValue(), D, 'ponuđen je odabrani dan');
+    const marko = clan(p, 'Marko'), ivan = clan(p, 'Ivan');
+    assert.ok(await marko.locator('input').isDisabled()); assert.match(await marko.innerText(), /Radi: Kuća Babić/);
+    await marko.click({force: true}); assert.ok(!await marko.locator('input').isChecked());
+    await ivan.click(); assert.ok(await ivan.locator('input').isChecked());
+    await p.getByLabel('Početak').fill(dodajDane(D, 2));
+    await p.getByText(/Ivan: već je na poslu „Stan Jurić”/).waitFor();
+    await p.getByRole('button', {name: 'Spremi'}).click(); assert.equal(await p.locator('dialog').count(), 1, 'ne sprema se');
+    assert.equal(await p.evaluate(() => document.activeElement.value), 'ivan@pituro.example');
+    await ivan.click(); assert.ok(await ivan.locator('input').isDisabled(), 'kad se makne, više se ne može vratiti');
+    await p.getByRole('button', {name: 'Spremi'}).click(); await p.locator('dialog').waitFor({state: 'detached'});
+    // na svom poslu osoba nije u sukobu sama sa sobom
+    await p.goto(posl.url + '#svi--uredi--o3'); await p.getByLabel('Klijent').waitFor(); assert.ok(await clan(p, 'Marko').locator('input').isEnabled());
+    await p.close();
+  }),
+  test('poništena oznaka ne smije nekoga staviti na dva posla', async () => {
+    const p = await nova(); await p.goto(posl.url + '#raspored--posao--o3'); await p.locator('dialog').getByRole('button', {name: 'Gotovo'}).click(); await p.locator('dialog').getByRole('button', {name: 'Zatvori'}).click(); await p.locator('dialog').waitFor({state: 'detached'});
+    await p.getByRole('link', {name: 'Novi posao'}).click(); await p.getByLabel('Klijent').fill('Hitno'); await clan(p, 'Marko').click(); await p.getByRole('button', {name: 'Spremi'}).click(); await p.locator('dialog').waitFor({state: 'detached'});
+    await p.locator('a.posao').filter({hasText: 'Kuća Babić'}).first().click(); await p.locator('dialog footer').getByRole('button', {name: 'Poništi'}).click();
+    await p.getByText(/Marko: već je na poslu „Hitno”/).waitFor(); await p.locator('dialog footer').getByRole('button', {name: 'Poništi'}).waitFor();
     await p.close();
   }),
   test('upit s HTML-om ostaje tekst, a dvostruki dodir daje jedan posao', async () => {
@@ -63,29 +79,24 @@ await Promise.all([
     assert.equal(await p.getByLabel('Klijent').inputValue(), zlo);
     await p.getByLabel('Početak').fill(D); await p.getByRole('button', {name: 'Spremi'}).dblclick(); await p.locator('dialog').waitFor({state: 'detached'});
     assert.equal(await p.locator('main > .popis article').filter({hasText: 'onerror'}).count(), 0);
-    await nav(p, 'Poslovi'); await p.getByRole('heading', {name: 'Poslovi', level: 1}).waitFor();
+    await sviPoslovi(p);
     assert.equal(await p.getByRole('link', {name: /onerror/}).count(), 1);
     assert.equal(await p.evaluate(() => window.XSS), undefined); assert.equal(await p.locator('main img').count(), 0);
     await p.close();
   }),
-  test('radnik ne uređuje, ali označi gotovo i poništi', async () => {
-    const p = await nova();
-    await p.getByLabel('Gledaj kao').selectOption('radnik');
-    await p.getByRole('link', {name: 'Novi posao'}).waitFor({state: 'detached'});
-    await nav(p, 'Upiti'); assert.equal(await p.getByRole('link', {name: /Pretvori|Novi upit/}).count(), 0);
-    await nav(p, 'Ljudi'); assert.equal(await p.getByRole('link', {name: /Dodaj osobu|Uredi/}).count(), 0);
-    await nav(p, 'Poslovi'); await p.locator('a.posao').first().click();
-    assert.equal(await p.locator('dialog').getByRole('link', {name: 'Uredi'}).count(), 0);
-    await p.getByRole('button', {name: 'Označi gotovim'}).click();
-    await p.locator('dialog').getByText('Gotovo', {exact: true}).first().waitFor();
-    assert.ok(await p.locator('dialog #poruke').getByText('označen kao gotov').isVisible(), 'poruka se vidi iznad prozora');
-    await p.getByRole('button', {name: 'Poništi'}).first().click();
-    await p.getByRole('button', {name: 'Označi gotovim'}).waitFor();
+  test('radnikov zaslon: samo njegovi poslovi, bez izbornika i biranja', async () => {
+    const p = await nova(); await p.getByRole('link', {name: 'Što vidi radnik?'}).click(); await p.getByRole('heading', {name: 'Bok, Marko'}).waitFor();
+    assert.equal(await p.getByRole('navigation').count(), 0); assert.equal(await p.getByRole('button', {name: /Tjedan|Mjesec/}).count(), 0); assert.equal(await p.getByRole('link', {name: /Novi posao|Uredi|Upiti|Moj račun/}).count(), 0);
+    const t = await p.locator('main').innerText(); assert.match(t, /Kuća Babić/); assert.match(t, /Stan Jurić/); assert.doesNotMatch(t, /Ured Kvarta|Stan Matić|Salon Lana|Petra/);
+    await p.getByRole('button', {name: 'Gotovo: Kuća Babić'}).click(); await p.getByText('Danas nemate poslova.').waitFor();
+    await p.locator('#poruke').getByRole('button', {name: 'Poništi'}).click(); await p.getByRole('button', {name: 'Gotovo: Kuća Babić'}).waitFor();
+    await p.getByRole('link', {name: 'Natrag'}).click(); await p.getByRole('heading', {name: 'Ljudi', level: 1}).waitFor();
     await p.close();
   }),
   test('ljudi: dodavanje, isti e-mail, uklanjanje i vraćanje', async () => {
     const p = await nova(); await nav(p, 'Ljudi');
     const dodaj = async (ime, mail) => { await p.getByRole('link', {name: 'Dodaj osobu'}).click(); await p.getByLabel('Ime i prezime').fill(ime); await p.getByLabel('E-mail').fill(mail); await p.getByRole('button', {name: 'Spremi'}).click() };
+    await p.getByRole('link', {name: 'Dodaj osobu'}).click(); assert.equal(await p.locator('.boje :checked').getAttribute('value'), 'ruzicasta', 'prva slobodna boja'); await p.getByRole('button', {name: 'Zatvori'}).click(); await p.locator('dialog').waitFor({state: 'detached'});
     await dodaj('Petar Novi', 'Petar@Pituro.example'); await p.getByText('petar@pituro.example').first().waitFor();
     await p.getByRole('button', {name: 'Zatvori'}).click(); await p.locator('dialog').waitFor({state: 'detached'});
     await dodaj('Opet Petar', 'petar@pituro.example'); await p.getByText('Ta osoba je već dodana.').waitFor();
@@ -97,13 +108,13 @@ await Promise.all([
     await p.close();
   }),
   test('natrag zatvara otvoreni posao, a ne aplikaciju', async () => {
-    const p = await nova(); await nav(p, 'Poslovi'); await p.locator('a.posao').first().click(); await p.locator('dialog').waitFor();
-    await p.goBack(); await p.locator('dialog').waitFor({state: 'detached'}); await p.getByRole('heading', {name: 'Poslovi', level: 1}).waitFor();
+    const p = await nova(); await sviPoslovi(p); await p.locator('a.posao').first().click(); await p.locator('dialog').waitFor();
+    await p.goBack(); await p.locator('dialog').waitFor({state: 'detached'}); await p.getByRole('heading', {name: 'Svi poslovi', level: 1}).waitFor();
     await p.locator('a.posao').first().click(); await p.keyboard.press('Escape'); await p.locator('dialog').waitFor({state: 'detached'});
     await p.close();
   }),
   test('brisanje traži potvrdu s imenom klijenta', async () => {
-    const p = await nova(); await nav(p, 'Poslovi'); const ime = await p.locator('a.posao b').first().textContent();
+    const p = await nova(); await sviPoslovi(p); const ime = await p.locator('a.posao b').first().textContent();
     await p.locator('a.posao').first().click(); await p.locator('dialog').getByRole('link', {name: 'Uredi'}).click();
     await p.getByRole('button', {name: 'Obriši posao'}).click(); await p.getByText(`Obrisati posao „${ime}”?`).waitFor();
     await p.getByRole('button', {name: 'Da, obriši'}).click(); await p.locator('dialog').waitFor({state: 'detached'});
@@ -114,12 +125,13 @@ await Promise.all([
     const p = await nova(w, w > 700 ? 800 : 780);
     const mjeri = async gdje => {
       const r = await p.evaluate(() => ({x: document.documentElement.scrollWidth - innerWidth,
-        mali: [...document.querySelectorAll('a,button,select,input:not([type=checkbox]):not([type=radio]),textarea,summary')].filter(e => e.offsetParent && !e.closest('.mreza')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.height < 43.5).map(([r, e]) => (e.textContent || e.name).trim().slice(0, 20) + ' ' + Math.round(r.height))}));
+        mali: [...document.querySelectorAll('a,button,select,input:not([type=checkbox]),textarea,summary')].filter(e => e.offsetParent && !e.closest('.mreza')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.height < 43.5).map(([r, e]) => (e.textContent || e.name).trim().slice(0, 20) + ' ' + Math.round(r.height))}));
       assert.ok(r.x <= 0, gdje + ' širi za ' + r.x); assert.deepEqual(r.mali, [], gdje);
     };
-    await mjeri('tjedan'); await p.getByRole('button', {name: 'Mjesec'}).click(); await mjeri('mjesec');
-    for (const v of ['Poslovi', 'Upiti', 'Ljudi']) { await nav(p, v); await p.getByRole('heading', {name: v, level: 1}).waitFor(); await mjeri(v) }
-    await nav(p, 'Poslovi'); await p.locator('a.posao').first().click(); await mjeri('posao'); await p.locator('dialog').getByRole('link', {name: 'Uredi'}).click(); await p.getByLabel('Klijent').waitFor(); await mjeri('obrazac');
+    await mjeri('tjedan'); await p.getByRole('button', {name: 'Mjesec', exact: true}).click(); await mjeri('mjesec');
+    for (const v of ['Upiti', 'Ljudi']) { await nav(p, v); await p.getByRole('heading', {name: v, level: 1}).waitFor(); await mjeri(v) }
+    await sviPoslovi(p); await p.locator('a.posao').first().click(); await mjeri('posao'); await p.locator('dialog').getByRole('link', {name: 'Uredi'}).click(); await p.getByLabel('Klijent').waitFor(); await mjeri('obrazac');
+    for (const [a, n] of [['#ljudi--osoba--marko%40pituro.example', 'osoba'], ['#kao--tko--marko%40pituro.example', 'radnik']]) { await p.goto(posl.url + a); await p.getByRole('heading', {name: /Marko/}).waitFor(); await mjeri(n) }
     await p.close();
   }))
 ]);

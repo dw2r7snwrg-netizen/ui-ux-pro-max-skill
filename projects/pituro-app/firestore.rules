@@ -22,8 +22,8 @@ service cloud.firestore {
     match /ljudi/{id} {
       function ispravna() {
         let d = request.resource.data;
-        return d.keys().hasOnly(['ime', 'telefon', 'uloga', 'aktivan']) && tekst(d.ime, 1, 120)
-          && tekst(d.telefon, 0, 40) && d.aktivan is bool && d.uloga in ['vlasnik', 'voditelj', 'radnik'];
+        return d.keys().hasOnly(['ime', 'telefon', 'uloga', 'aktivan', 'boja']) && tekst(d.ime, 1, 120)
+          && tekst(d.telefon, 0, 40) && d.aktivan is bool && tekst(d.get('boja', ''), 0, 20) && d.uloga in ['vlasnik', 'voditelj', 'radnik'];
       }
       allow get: if prijavljen() && (id == mail() || uFirmi());
       allow list: if uFirmi();
@@ -42,19 +42,20 @@ service cloud.firestore {
         return d.keys().hasOnly(['klijent', 'telefon', 'adresa', 'opis', 'od', 'do', 'ljudi', 'status', 'gotovoTko', 'upit', 'nastao'])
           && tekst(d.klijent, 1, 120) && tekst(d.telefon, 0, 40) && tekst(d.adresa, 0, 200) && tekst(d.opis, 0, 4000)
           && dan(d.od) && dan(d['do']) && d.od <= d['do'] && d.ljudi is list && d.ljudi.size() <= 100
-          && d.status in ['dogovoreno', 'u-tijeku', 'gotovo'] && tekst(d.gotovoTko, 0, 200) && tekst(d.upit, 0, 200);
+          && d.status in ['dogovoreno', 'gotovo'] && tekst(d.gotovoTko, 0, 200) && tekst(d.upit, 0, 200);
       }
-      // Svatko iz firme smije označiti posao gotovim i poništiti samo svoju oznaku.
+      function mojPosao() { return uFirmi() && mail() in resource.data.ljudi; }
+      // Radnik smije označiti svoj posao gotovim i poništiti samo svoju oznaku.
       function samoGotovo() {
         let staro = resource.data;
         let novo = request.resource.data;
         return novo.diff(staro).affectedKeys().hasOnly(['status', 'gotovoTko']) && (
           (staro.status != 'gotovo' && novo.status == 'gotovo' && novo.gotovoTko == mail()) ||
-          (staro.status == 'gotovo' && staro.gotovoTko == mail() && novo.status in ['dogovoreno', 'u-tijeku'] && novo.gotovoTko == ''));
+          (staro.status == 'gotovo' && staro.gotovoTko == mail() && novo.status == 'dogovoreno' && novo.gotovoTko == ''));
       }
-      allow read: if uFirmi();
+      allow read: if ureduje() || mojPosao();
       allow create: if ureduje() && ispravan();
-      allow update: if ispravan() && (ureduje() || (uFirmi() && samoGotovo()));
+      allow update: if ispravan() && (ureduje() || (mojPosao() && samoGotovo()));
       allow delete: if ureduje();
     }
 
@@ -64,7 +65,7 @@ service cloud.firestore {
         return d.keys().hasOnly(['ime', 'kontakt', 'opis', 'status', 'izvor', 'nastao']) && tekst(d.ime, 1, 120)
           && tekst(d.kontakt, 3, 120) && tekst(d.opis, 0, 4000) && d.status in ['novi', 'posao', 'odbijen'] && d.izvor in ['stranica', 'rucno'];
       }
-      allow read: if uFirmi();
+      allow read: if ureduje();
       // Obrazac na stranici: svatko smije poslati nov upit, ali ga ne može ni pročitati ni promijeniti.
       allow create: if ispravan() && request.resource.data.status == 'novi' && request.resource.data.nastao == request.time
         && (request.resource.data.izvor == 'stranica' || ureduje());
