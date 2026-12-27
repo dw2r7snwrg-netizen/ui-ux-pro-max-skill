@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pituro</title>
-<meta name="claude:search" content="Website of Pituro, a painting, plastering and facade company, written in Croatian. A paint roller paints a plaster wall yellow, and visitors can try wall colours and materials in a room, see the layers of a wall, calculate paint and prepare an inquiry. White, yellow and black on real wall textures. Contractor landing page.">
+<meta name="claude:search" content="Website of Pituro, a painting, plastering and facade company, written in Croatian and built around phone calls. A roller paints a plaster wall yellow. Visitors try eight wall materials and eight colours in a living room, a bedroom or on a house facade, by day or evening, see the layers of a wall and calculate paint. White, yellow and black on detailed wall textures. Contractor landing page, wall visualizer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pituro: bojanje interijera, gletanje, fasade i dekorativne tehnike.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 :root{color-scheme:light;--ink:#141412;--soft:#4b4a45;--y:#ffcb0d;--w:#fff;--line:#14141226}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
-body{margin:0;background:#f3f2ee url(img/zbuka.jpg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:#f3f2ee url(img/zbuka.webp);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-stretch:112%;font-weight:750;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:22px;letter-spacing:-.01em}
 p{margin:0;max-width:62ch}ul,ol,dl{margin:0;padding:0;list-style:none}dd{margin:0}
@@ -22,7 +22,7 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}
 .dark :focus-visible,.dark:focus-visible{outline-color:var(--y)}
 .in{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
 .band{padding-block:clamp(64px,9vw,120px)}
-.dark{background:#171716 url(img/crna.jpg);color:#fff}
+.dark{background:#171716 url(img/crna.webp);color:#fff}
 .head{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,52px)}
 .head p{color:var(--soft)}.dark .head p{color:#c9c8c2}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:650;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s}
@@ -37,7 +37,7 @@ header .in{display:flex;align-items:center;gap:28px;min-height:68px}
 nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:550;padding:10px 0;background:linear-gradient(var(--y),var(--y)) 0 calc(100% - 6px)/0 4px no-repeat;transition:background-size .25s}
 nav a:hover{background-size:100% 4px}
 header .btn{min-height:44px;padding:8px 20px;white-space:nowrap}
-#menu{display:none}
+#menu{display:none}@media(max-width:1100px){.hn{display:none}}
 #bar{position:absolute;left:0;bottom:-4px;width:100%;height:4px;background:var(--y);transform:scaleX(0);transform-origin:0 0}
 
 /* hero */
@@ -49,32 +49,30 @@ h1{font-size:clamp(38px,5.2vw,68px);font-weight:800}
 #hero p{font-size:19px;color:#33322e;margin:22px 0 30px;max-width:42ch}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 #hero .hint{position:absolute;left:max(5vw,16px);bottom:13px;z-index:3;margin:0;font-size:15px;color:#fff;pointer-events:none}
-.floor{position:absolute;inset:auto 0 0;height:64px;background:#171716 url(img/crna.jpg);border-top:14px solid #fff;box-shadow:0 -1px 0 #0003;pointer-events:none}
-#props{position:absolute;bottom:24px;right:max(4vw,8px);height:min(66%,500px);z-index:2;pointer-events:none}
-#roller{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+.floor{position:absolute;inset:auto 0 0;height:64px;background:#171716 url(img/crna.webp);border-top:14px solid #fff;box-shadow:0 -1px 0 #0003;pointer-events:none}
+#props{position:absolute;bottom:-6px;right:-2vw;height:min(84%,640px);width:auto;z-index:2;pointer-events:none}
+#roller{position:absolute;left:0;top:0;z-index:1;pointer-events:none;max-width:none}
 
 /* usluge */
 #svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ffffff38}
 #svc li{position:relative;overflow:hidden;display:grid;grid-template-columns:116px minmax(0,1fr);gap:24px;align-items:center;padding:24px 20px 24px 0;border-bottom:1px solid #ffffff38;transition:color .3s}
 #svc li:nth-child(odd){border-right:1px solid #ffffff38}#svc li:nth-child(even){padding-left:24px}
-#svc li::before{content:"";position:absolute;inset:0;background:url(img/zuta.jpg);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
+#svc li::before{content:"";position:absolute;inset:0;background:url(img/zuta.webp);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #svc li>*{position:relative}
 #svc i{height:116px;background-size:260px;background-blend-mode:multiply;transition:transform .5s}
 #svc p{color:#c9c8c2;margin-top:8px;transition:color .3s;font-size:16px}
 @media(hover:hover){#svc li:hover{color:var(--ink)}#svc li:hover::before{clip-path:inset(0)}#svc li:hover p{color:var(--ink)}#svc li:hover i{transform:translateX(14px) scale(.94)}#svc li>div{transition:transform .5s}#svc li:hover>div{transform:translateX(8px)}}
 
 /* slojevi */
-#lay{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#c9826a url(img/cigla.jpg) 0 0/520px;background-blend-mode:multiply;box-shadow:0 18px 40px -20px #0008}
+#lay{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:url(img/cigla.webp) 0 0/560px;box-shadow:0 18px 40px -20px #0008}
 #lay li{position:relative;height:460px;display:flex;align-items:flex-end}
-#lay .tx{position:absolute;inset:0;background-blend-mode:multiply;box-shadow:inset 9px 0 8px -7px #0007}
+#lay .tx{position:absolute;inset:0;background-size:560px;background-blend-mode:multiply;box-shadow:inset 9px 0 8px -7px #0007}
 #lay div:last-child{position:relative;margin:12px;padding:14px;background:#fff;width:100%;min-height:148px}
 #lay p{font-size:15px;line-height:1.4;color:var(--soft);margin-top:6px}#lay h3{font-size:19px}
 
 /* isprobaj */
 #try{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:#fff;box-shadow:0 18px 40px -22px #0007}
-#room{position:relative;overflow:hidden;min-height:480px}
-#room div{position:absolute;inset:0;background-blend-mode:multiply}
-#room svg{position:absolute;inset:auto 0 0;width:100%;height:100%}
+#room{position:relative;overflow:hidden;min-height:480px;background:#2a2a28}
 #ctl{padding:clamp(20px,3vw,36px);display:grid;gap:26px;align-content:center}
 fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bottom:12px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -88,7 +86,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bot
 /* tijek */
 #flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-top:44px}
 #flow::before,#line{content:"";position:absolute;left:0;top:0;width:100%;height:18px;background:#ffffff24}
-#line{background:url(img/zuta.jpg);transform-origin:0 0}
+#line{background:url(img/zuta.webp);transform-origin:0 0}
 #flow p{color:#c9c8c2;margin-top:10px;font-size:16px}
 
 /* izračun */
@@ -98,10 +96,10 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bot
 .f .full{grid-column:1/-1}
 input:not([type=radio],[type=checkbox]),textarea{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:0;background:#fff}
 .f label.ck{display:flex;align-items:center;gap:12px;min-height:44px}.ck input{width:24px;height:24px;accent-color:var(--ink)}
-.res{background:url(img/zuta.jpg);padding:clamp(24px,4vw,48px);box-shadow:0 18px 40px -20px #0007}
+.res{background:url(img/zuta.webp);padding:clamp(24px,4vw,48px);box-shadow:0 18px 40px -20px #0007}
 .res dl{display:flex;flex-wrap:wrap;gap:16px clamp(24px,4vw,56px);margin-bottom:20px}
 .res dt{font-weight:600}.res dd{font-size:clamp(36px,4.6vw,60px);font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
-.res small,.note{font-size:15px;display:block}.res .btn{margin-top:22px}
+.res small,.note{font-size:15px;display:block}.res .row{margin-top:22px}
 
 /* pitanja */
 #faq details{border-top:1.5px solid var(--ink);background:#fffc}#faq details:last-child{border-bottom:1.5px solid var(--ink)}
@@ -111,7 +109,7 @@ summary svg{flex:none;width:22px;transition:transform .25s}[open] summary svg{tr
 summary:hover{background:var(--y)}#faq p{padding:4px 16px 24px}
 
 /* kontakt */
-#kontakt{position:relative;background:url(img/zuta.jpg)}
+#kontakt{position:relative;background:url(img/zuta.webp)}
 #kontakt .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px)}
 #kontakt dl{display:grid;gap:18px;margin-top:32px}#kontakt dt{font-size:16px}#kontakt dd{font-size:clamp(20px,2.4vw,28px);font-weight:700}
 #kontakt .note{margin-top:26px}
@@ -135,10 +133,59 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:760px){
  #svc{grid-template-columns:minmax(0,1fr)}#svc li:nth-child(n){padding:20px 0;border-right:0;grid-template-columns:84px minmax(0,1fr);gap:18px}#svc i{height:84px}
  #hero .in{grid-template-columns:minmax(0,1fr);gap:0;align-content:start}#hero .txt{padding-block:36px 28px}#hero .pic{height:370px}
- #props{height:300px}#hero .hint{display:none}
+ #props{height:360px;right:-44px}#hero .hint{display:none}
 }
 @media(max-width:440px){.logo{font-size:22px;gap:7px}.logo svg{width:28px}header .btn{padding:8px 11px;font-size:15px}#flow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}html{scroll-behavior:auto}}
+
+/* tekstura 1600px na 800px = oštro na HD i Retina zaslonima */
+body,.dark,.floor,#kontakt,#isprobaj,.res,#line,#svc li::before{background-size:800px}
+.ph{width:20px;height:20px;flex:none}.btn{gap:10px;position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--y);transform:translateY(102%);transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.btn:hover{background:var(--ink);color:var(--ink)}.btn:hover::before{transform:none}
+.btn.o:hover{background:#fff;color:var(--ink)}
+.btn.y{background:var(--y);color:var(--ink);border-color:var(--y)}.btn.y::before{background:#fff}.btn.y:hover{background:var(--y)}
+.big{min-height:62px;font-size:20px;padding-inline:30px}
+@keyframes ring{0%,72%,100%{transform:none}76%,84%,92%{transform:rotate(-16deg)}80%,88%,96%{transform:rotate(16deg)}}
+.ph{animation:ring 3.6s infinite}
+#sun{position:absolute;left:0;top:0;width:760px;height:760px;margin:-380px;border-radius:50%;background:radial-gradient(#fffbe0a8,#fff0 66%);opacity:0;pointer-events:none;transition:opacity .4s}
+#hero{touch-action:pan-y}
+.drop{position:absolute;left:0;top:0;border-radius:50%;background:#f2bb00;pointer-events:none;z-index:1}
+#svc .go{display:none}
+#svc li.on{color:var(--ink)}#svc li.on::before{clip-path:inset(0)}#svc li.on p{color:var(--ink)}
+#svc i,.shine{box-shadow:inset 0 0 0 1px #ffffff30,0 10px 22px -10px #000}
+/* traka za poziv */
+.callband{background:var(--ink);color:#fff}
+#isprobaj .btn.y{border-color:var(--y)}
+.cb{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.cb h2{flex:1 1 380px}.cb p{flex:1 0 100%;margin-top:-10px}
+.num{display:inline-flex;align-items:center;gap:.3em;font-size:clamp(38px,6vw,78px);font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:1.1;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums;padding-bottom:14px;position:relative}
+.num .ph{width:.8em;height:.8em}
+.num::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:currentColor;clip-path:polygon(0 30%,8% 10%,30% 25%,55% 0,80% 20%,100% 5%,98% 70%,72% 90%,45% 75%,20% 100%,2% 80%);transform:scaleX(var(--p,1));transform-origin:0 0}
+/* plutajući poziv */
+#fab{position:fixed;right:22px;bottom:22px;z-index:15;box-shadow:0 12px 30px -8px #0009;transform:translateY(140px);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
+#fab.on{transform:none;visibility:visible}
+/* soba */
+#try{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+#stage{display:flex;flex-direction:column}#room{flex:1;min-height:520px}
+#room .w,#room img,#room b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+#room .w{isolation:isolate}#room b{mix-blend-mode:multiply}#fg{z-index:2}
+#r2{position:absolute;inset:0 auto 0 0;width:36px;z-index:1;opacity:0;box-shadow:inset 9px 0 9px -5px #ffffffa0,inset -12px 0 12px -5px #0008,10px 0 18px #0006}
+#room .tag{position:absolute;z-index:3;inset:auto auto 16px 16px;background:#fff;padding:9px 14px;font-weight:650;font-size:16px;max-width:calc(100% - 32px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--ink)}
+.tabs button{min-height:46px;padding:8px 16px;background:none;border:1.5px solid #ffffff55;color:#fff;font-weight:600;font-size:16px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button:hover{border-color:var(--y)}.tabs [aria-pressed=true]{background:var(--y);color:var(--ink);border-color:var(--y)}
+.tabs :focus-visible{outline-color:#fff}#lamp{margin-left:auto}
+#ctl{gap:22px}.opts label{overflow:hidden}.opts i{transition:transform .3s}
+#mats i{width:52px;height:52px}@media(hover:hover){.opts label:hover i{transform:scale(1.18)}}
+#ctl .row .btn{flex:1 1 100%}
+/* koraci */
+#flow li>svg{width:64px;height:64px;display:block;margin-bottom:16px;stroke:var(--y);fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#lay .tx{transition:filter .3s}@media(hover:hover){#lay li>div:last-child{transition:transform .35s}#lay li:hover>div:last-child{transform:translateY(-14px)}}
+#kontakt .num{font-size:clamp(36px,5vw,62px)}
+@media(max-width:900px){#room{flex:none;min-height:0;aspect-ratio:1/1.02}#lamp{margin-left:0}}
+@media(max-width:760px){#fab{left:0;right:0;bottom:0;border:0;min-height:60px;font-size:19px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}footer{padding-bottom:90px}#hero .hint{display:none}.row .big{width:100%}#room .tag{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ph{animation:none}}
 </style>
 </head>
 <body>
@@ -146,7 +193,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  <div class="in">
   <a class="logo" href="#hero"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M0 0h34v34H0z" fill="#ffcb0d"/><path d="M6 7h19v8H6zM25 10h4v8H17v3" fill="none" stroke="#141412" stroke-width="2.4"/><path d="M6 7h19v8H6zM15 20h4v9h-4z" fill="#141412"/></svg>Pituro</a>
   <nav id="nav" aria-label="Glavna navigacija"><a href="#usluge">Usluge</a><a href="#slojevi">Slojevi</a><a href="#isprobaj">Isprobajte zid</a><a href="#izracun">Izračun</a><a href="#pitanja">Pitanja</a></nav>
-  <a class="btn" href="#kontakt">Zatražite ponudu</a>
+  <a class="btn" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite<span class="hn">&nbsp;000 000 000</span></span></a>
   <button id="menu" aria-label="Izbornik" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M0 2h22M0 8h22M0 14h22" stroke="currentColor" stroke-width="2.5"/></svg></button>
  </div>
  <div id="bar"></div>
@@ -154,32 +201,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <main>
 <section id="hero">
- <canvas id="cv" aria-hidden="true"></canvas>
- <svg id="roller" width="150" height="700" viewBox="0 0 150 700" aria-hidden="true">
-  <defs><linearGradient id="nap" x2="0" y2="1"><stop stop-color="#ffe37a"/><stop offset=".35" stop-color="#ffcb0d"/><stop offset="1" stop-color="#b98a00"/></linearGradient><linearGradient id="pole"><stop stop-color="#4a4a47"/><stop offset=".35" stop-color="#2a2a28"/><stop offset="1" stop-color="#0c0c0b"/></linearGradient></defs>
-  <path d="M132 20h12v52H75v34" fill="none" stroke="#8d8d88" stroke-width="6" stroke-linejoin="round"/><path d="M132 18h13v52" fill="none" stroke="#dcdcd6" stroke-width="1.5"/>
-  <rect y="0" width="132" height="40" rx="7" fill="url(#nap)"/><rect x="128" y="4" width="6" height="32" rx="2" fill="#141412"/>
-  <path d="M66 104h18l3 96H63z" fill="#141412"/><path d="M67 200h16v500H67z" fill="url(#pole)"/>
- </svg>
+ <canvas id="cv" aria-hidden="true"></canvas><div id="sun"></div>
+ <img id="roller" src="img/valjak.webp" width="200" height="760" alt="">
  <div class="floor"></div>
- <svg id="props" viewBox="0 0 400 500" role="img" aria-label="Ljestve i kanta žute boje ispred zida">
-  <ellipse cx="205" cy="484" rx="190" ry="10" fill="#0006"/>
-  <path d="M262 30 352 482" stroke="#55544f" stroke-width="11"/><path d="M232 30 282 482" stroke="#55544f" stroke-width="11"/>
-  <path d="M252 130h26M262 230h38M272 330h46" stroke="#55544f" stroke-width="6"/>
-  <path d="M196 24 116 484M262 24 236 484" stroke="#141412" stroke-width="15"/><path d="M191 24 111 484M257 24 231 484" stroke="#4f4f4b" stroke-width="2.5"/>
-  <g fill="#141412"><path d="M176 96h84v13h-86zM163 172h92v13h-94zM150 248h101v13H148zM136 324h110v13H134zM123 400h119v13H121z"/><path d="M180 10h98v20h-98z"/></g>
-  <path d="M178 96h82M165 172h90M152 248h99M138 324h108M125 400h117M180 11h98" stroke="#77776f" stroke-width="2.5"/>
-  <path d="M8 392C8 330 104 330 104 392" fill="none" stroke="#77776f" stroke-width="3.5"/>
-  <path d="M6 392h100l-8 92H14z" fill="#fff"/><path d="M74 392h32l-8 92H76z" fill="#d6d5cf"/><path d="M9 424h94l-3 36H12z" fill="#141412"/>
-  <ellipse cx="56" cy="392" rx="50" ry="10" fill="#e9e8e2"/><ellipse cx="56" cy="393" rx="43" ry="7" fill="#ffcb0d"/>
-  <path d="M16 396c4 5 8 6 10 7v24c0 6 8 6 8 0v-20c4 1 7 1 9 1v18c0 6 8 6 8 0v-17l12-1v12c0 5 7 5 7 0v-14l8-3z" fill="#ffcb0d"/>
-  <text x="58" y="449" font-size="17" font-weight="800" fill="#fff" text-anchor="middle" font-family="Archivo,Arial">Pituro</text>
- </svg>
- <p class="hint">Povucite mišem po zidu i bojajte sami.</p>
+ <img id="props" src="img/ljestve.webp" width="1080" height="1150" alt="Drvene ljestve i kanta žute boje Pituro">
+ <p class="hint">Povucite po zidu i bojajte sami.</p>
  <div class="in">
   <div class="txt"><h1>Bojimo zidove i uređujemo fasade</h1>
-  <p>Pituro izvodi soboslikarske, gletarske i fasaderske radove za stanove, kuće i poslovne prostore.</p>
-  <div class="row"><a class="btn" href="#kontakt">Zatražite ponudu</a><a class="btn o" href="#isprobaj">Isprobajte boju zida</a></div></div>
+  <p>Pituro izvodi soboslikarske, gletarske i fasaderske radove. Nazovite, opišite prostor i dogovorite pregled.</p>
+  <div class="row"><a class="btn big" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite 000 000 000</span></a><a class="btn o big" href="#isprobaj">Isprobajte zid</a></div></div>
   <div class="pic"></div>
  </div>
 </section>
@@ -187,6 +217,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section id="usluge" class="band dark"><div class="in">
  <div class="head"><h2>Što radimo</h2><p>Od jedne sobe do cijele fasade. Svaki posao počinje pregledom podloge, jer o njoj ovisi koliko će boja trajati.</p></div>
  <ul id="svc"></ul>
+<div class="row" style="margin-top:40px"><a class="btn y big" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite i pitajte za svoj zid</span></a></div>
 </div></section>
 
 <section id="slojevi" class="band"><div class="in">
@@ -194,32 +225,22 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  <ol id="lay"></ol>
 </div></section>
 
-<section id="isprobaj" class="band" style="background:url(img/zuta.jpg)"><div class="in">
- <div class="head"><h2>Isprobajte zid prije bojanja</h2><p style="color:var(--ink)">Odaberite materijal i boju te pogledajte kako izgledaju u prostoru.</p></div>
- <div id="try"><div id="room"><svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dnevni boravak s kaučem, lampom i slikom na odabranom zidu">
-   <defs><linearGradient id="sh" x2="1"><stop stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-opacity=".22"/></linearGradient><linearGradient id="fl" x2="0" y2="1"><stop stop-color="#b5a78f"/><stop offset="1" stop-color="#8e8069"/></linearGradient></defs>
-   <path d="M-400-300H1200V470H-400z" fill="url(#sh)"/>
-   <path d="M-400 470H1200V560H-400z" fill="url(#fl)"/><path d="M-400 500H1200M-400 535H1200M80 470 20 560M300 470 270 560M520 470 530 560M740 470 790 560" stroke="#0002" stroke-width="2"/>
-   <path d="M-400 452H1200V472H-400z" fill="#fff"/><path d="M-400 472H1200" stroke="#0004" stroke-width="2"/>
-   <path d="M302 98h176v136H302z" fill="#0003"/><path d="M294 90h176v136H294z" fill="#141412"/><path d="M302 98h160v120H302z" fill="#fff"/><path d="M322 218v-62h58v62zM380 218v-92h44v92z" fill="#ffcb0d"/><path d="M380 218v-92h44v92z" fill="#141412"/>
-   <ellipse cx="380" cy="512" rx="250" ry="14" fill="#0004"/>
-   <path d="M172 330q0-34 34-34h336q34 0 34 34v110H172z" fill="#2b2b29"/><path d="M374 298v132" stroke="#0008" stroke-width="3"/>
-   <path d="M190 408h368v66H190z" fill="#3a3a37"/><path d="M190 408h368" stroke="#5c5c57" stroke-width="3"/><path d="M374 408v66" stroke="#0008" stroke-width="3"/>
-   <path d="M140 386q0-20 24-20t24 20v104h-48zM560 386q0-20 24-20t24 20v104h-48z" fill="#1d1d1b"/><path d="M156 490h10v22h-10zM582 490h10v22h-10z" fill="#8e6b2c"/>
-   <path d="m214 346 74-10 8 72-74 8z" fill="#ffcb0d"/><path d="m282 337 6-1 8 72-10 1z" fill="#c99a00"/>
-   <path d="M690 210v292" stroke="#141412" stroke-width="6"/><ellipse cx="690" cy="506" rx="42" ry="8" fill="#141412"/><path d="M652 132h76l24 82H628z" fill="#fff"/><path d="M700 132h28l24 82h-40z" fill="#dad9d2"/>
-  </svg></div>
+<section id="isprobaj" class="band" style="background:url(img/zuta.webp)"><div class="in">
+ <div class="head"><h2>Isprobajte zid prije bojanja</h2><p style="color:var(--ink)">Prijeđite preko materijala i boja i zid se odmah mijenja. Isprobajte ga u boravku, spavaćoj sobi ili na fasadi, danju i navečer.</p></div>
+ <div id="try"><div id="stage"><div class="tabs" id="tabs" role="group" aria-label="Prostor"></div><div id="room"></div></div>
   <div id="ctl"><fieldset><legend>Materijal</legend><div class="opts" id="mats"></div></fieldset><fieldset><legend>Boja</legend><div class="opts" id="cols"></div></fieldset>
-  <button class="btn" id="use" type="button">Dodajte izbor u upit</button></div></div>
+  <div class="row"><a class="btn big" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite za ovaj zid</span></a><button class="btn o" id="use" type="button">Dodajte izbor u upit</button></div></div></div>
 </div></section>
+
+<section class="band dark" style="padding-bottom:0"><div class="in cb"><h2>Imate pitanje? Najbrže je nazvati.</h2><a class="num" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg>000 000 000</a><p style="color:#c9c8c2">Recite nam što bojite, koliko je velik prostor i kada vam odgovara pregled.</p></div></section>
 
 <section class="band dark" id="tijek"><div class="in">
  <div class="head"><h2>Kako teče posao</h2></div>
  <ol id="flow"><li id="line" aria-hidden="true"></li>
-  <li><h3>Pregled na licu mjesta</h3><p>Mjerimo površine, provjeravamo vlagu, pukotine i stare premaze.</p></li>
-  <li><h3>Pisana ponuda</h3><p>Dobivate popis radova, materijala i rokova, stavku po stavku.</p></li>
-  <li><h3>Zaštita i priprema</h3><p>Pokrivamo podove i namještaj, zatim saniramo, gletamo i brusimo.</p></li>
-  <li><h3>Bojanje i predaja</h3><p>Nanosimo završne slojeve, čistimo prostor i zajedno pregledavamo zidove.</p></li>
+  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8 29 20l-5 8a38 38 0 0 0 14 14l8-5 12 9c-1 7-5 11-11 11C25 57 9 41 9 19 9 13 13 9 20 8z"/><path d="M38 8a18 18 0 0 1 18 18M38 17a9 9 0 0 1 9 9"/></svg><h3>Poziv i pregled</h3><p>Nazovete, dogovorimo termin i dođemo. Mjerimo površine, provjeravamo vlagu, pukotine i stare premaze.</p></li>
+  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h26l12 12v40H14zM40 6v12h12M22 28h22M22 37h22M22 46h12"/></svg><h3>Pisana ponuda</h3><p>Dobivate popis radova, materijala i rokova, stavku po stavku.</p></li>
+  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40 40 6l18 18-34 34zM15 31l18 18M24 58 6 40M40 6l18 18M34 12l18 18"/></svg><h3>Zaštita i priprema</h3><p>Pokrivamo podove i namještaj, zatim saniramo, gletamo i brusimo.</p></li>
+  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h40v16H8zM48 18h8v14H32v8M27 40h10v18H27zM16 26v9M24 26v5"/></svg><h3>Bojanje i predaja</h3><p>Nanosimo završne slojeve, čistimo prostor i zajedno pregledavamo zidove.</p></li>
  </ol>
 </div></section>
 
@@ -234,7 +255,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <label class="full ck" for="c-c"><input id="c-c" type="checkbox" checked>Bojimo i strop</label>
  </div>
  <div class="res" aria-live="polite"><dl><div><dt>Površina</dt><dd id="r-a"></dd></div><div><dt>Boja</dt><dd id="r-p"></dd></div></dl>
-  <small>Računamo da jedna litra pokriva oko 10 m² u jednom sloju. Stvarna potrošnja ovisi o podlozi i proizvođaču.</small><button class="btn" id="add" type="button">Dodajte izračun u upit</button></div></div>
+  <small>Računamo da jedna litra pokriva oko 10 m² u jednom sloju. Stvarna potrošnja ovisi o podlozi i proizvođaču.</small><div class="row"><a class="btn" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite za cijenu</span></a><button class="btn o" id="add" type="button">Dodajte izračun u upit</button></div></div></div>
 </div></section>
 
 <section class="band" id="pitanja" style="padding-top:0"><div class="in">
@@ -243,8 +264,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </div></section>
 
 <section class="band" id="kontakt"><div class="in">
- <div><h2>Opišite nam svoj zid</h2><p style="margin-top:18px">Napišite što treba urediti, okvirnu površinu i kada želite početi.</p>
-  <dl><div><dt>Telefon</dt><dd>000 000 000</dd></div><div><dt>E-mail</dt><dd>info@pituro.example</dd></div></dl>
+ <div><h2>Nazovite nas i dogovorite pregled</h2><p style="margin:18px 0 26px">Radije pišete? Ispunite obrazac i navedite što treba urediti, okvirnu površinu i kada želite početi.</p><a class="num" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg>000 000 000</a>
+  <dl><div><dt>E-mail</dt><dd>info@pituro.example</dd></div></dl>
   <p class="note">Telefon i e-mail su primjeri do unosa pravih podataka.</p></div>
  <form id="form" novalidate><div class="f">
   <label for="name">Ime i prezime<input id="name" autocomplete="name"></label>
@@ -257,26 +278,27 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </section>
 </main>
 
-<footer class="dark"><div class="in"><b>Pituro</b><span>Soboslikarski i fasaderski radovi</span><a href="#hero">Natrag na vrh</a></div></footer>
+<footer class="dark"><div class="in"><b>Pituro</b><span>Soboslikarski i fasaderski radovi</span><a href="tel:000000000">000 000 000</a><a href="#hero">Natrag na vrh</a></div></footer>
+<a class="btn y" id="fab" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite 000 000 000</span></a>
 
 <script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap;
-const bg=(c,t,s)=>`background-color:${c};background-image:url(img/${t}.jpg)`+(s?`;background-size:${s}px`:'');
+const bg=(c,t,s)=>`background-color:${c};background-image:url(img/${t}.webp)`+(s?`;background-size:${s}px`:'');
 
 $('svc').innerHTML=[
  ['#fff','zuta','Bojanje interijera','Zidovi i stropovi u perivim, mat ili antibakterijskim bojama.'],
  ['#fff','glatko','Gletanje i brušenje','Izravnavanje zidova i spojeva gips ploča prije završnog sloja.'],
- ['#e9d9a8','gruba','Fasade i termoizolacija','Izolacijski sustavi, završne žbuke i obnova starih fasada.'],
- ['#c8c7c2','beton','Dekorativne tehnike','Efekt betona, strukturne žbuke i zidovi s vidljivim potezom gletera.'],
- ['#c9826a','cigla','Sanacija podloge','Pukotine, oljuštena žbuka i tragovi vlage nakon uklanjanja uzroka.'],
- ['#8a6a3c','glatko','Lakiranje stolarije','Vrata, dovratnici, ograde i drvene obloge, s brušenjem i temeljem.']
+ ['#fff','gruba','Fasade i termoizolacija','Izolacijski sustavi, završne žbuke i obnova starih fasada.'],
+ ['#fff','beton','Dekorativne tehnike','Efekt betona, strukturne žbuke i zidovi s vidljivim potezom gletera.'],
+ ['#fff','cigla','Sanacija podloge','Pukotine, oljuštena žbuka i tragovi vlage nakon uklanjanja uzroka.'],
+ ['#fff','drvo','Lakiranje stolarije','Vrata, dovratnici, ograde i drvene obloge, s brušenjem i temeljem.']
 ].map(([c,t,h,p])=>`<li><i style="${bg(c,t)}"></i><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
 
 $('lay').innerHTML=[
  ['','','Cigla','Nosiva podloga. Mora biti suha, čvrsta i bez prašine.'],
- ['#c4beb2','gruba','Žbuka','Izravnava zid i zatvara fuge. Suši se tjednima.'],
+ ['#e4dfd3','gruba','Žbuka','Izravnava zid i zatvara fuge. Suši se tjednima.'],
  ['#fff','glatko','Glet','Fini sloj koji se brusi dok zid ne postane gladak.'],
  ['#dcdbd5','glatko','Temeljni premaz','Ujednačava upijanje pa boja ne ostavlja mrlje.'],
  ['#fff','zuta','Boja','Najčešće dva sloja, s razmakom za sušenje.']
@@ -306,54 +328,90 @@ const lay=()=>{
  const l=strips[n-1];l.a=y0;l.b=y0+(bot-y0)*(wide?.44:.3);if(!wide)l.x=Math.max(l.x,-20);
 };
 const fill=(s,y1,y2)=>{const lo=Math.min(y1,y2),hi=Math.max(y1,y2);for(let y=Math.floor(lo/2)*2;y<hi;y+=2){const l=jag(s.x,y),r=jag(s.x+9,y);cx.fillRect(s.x+l,y,S-l+r,2)}};
-const place=(x,y)=>rol.style.transform=`translate(${x}px,${y-20}px)`;
+const place=(x,y)=>{rol.style.transform=`translate(${x-20}px,${y-40}px)`};
+let drops=0;const drip=(x,y)=>{if(still||drops>14||Math.random()>.12)return;drops++;const d=document.createElement('div'),k=3+Math.random()*6;d.className='drop';d.style.width=d.style.height=k+'px';hero.append(d);
+ gsap.fromTo(d,{x:x+Math.random()*S,y},{x:'+='+(Math.random()*90-45),y:hero.clientHeight-30,duration:.5+Math.random()*.5,ease:'power2.in',onComplete(){d.remove();drops--}})};
 const done=()=>{lay();strips.forEach(s=>fill(s,s.a,s.b));const l=strips.at(-1);place(l.x,l.b);busy=false};
 const start=()=>{
- pat=cx.createPattern(img,'repeat');if(still)return done();
+ pat=cx.createPattern(img,'repeat');pat.setTransform(new DOMMatrix().scale(.5));if(still)return done();
  lay();run=gsap.timeline({onComplete(){busy=false}});
  strips.forEach((s,i)=>{const o={y:s.a};let last=s.a;
-  run.to(o,{y:s.b,duration:i===strips.length-1?.8:.62,ease:'power1.inOut',onUpdate(){fill(s,last,o.y);last=o.y;place(s.x,o.y)}},i?'>.04':.25)});
+  run.to(o,{y:s.b,duration:i===strips.length-1?.8:.62,ease:'power1.inOut',onUpdate(){fill(s,last,o.y);last=o.y;place(s.x,o.y);drip(s.x,o.y)}},i?'>.04':.25)});
 };
-img.onload=()=>Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]).then(start);img.src='img/zuta.jpg';
+img.onload=()=>Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]).then(start);img.src='img/zuta.webp';
 let hw=innerWidth;const heroRO=new ResizeObserver(()=>{if(!pat||innerWidth===hw)return;hw=innerWidth;run?.kill();done()});heroRO.observe(hero);
 let pt=null;
-hero.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button||busy||e.target.closest('a'))return;pt=e;brush(e)});
+hero.addEventListener('pointerdown',e=>{if(e.button||busy||e.target.closest('a'))return;pt=e;brush(e)});
 const brush=e=>{const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top;cx.lineWidth=S;cx.lineCap='butt';cx.beginPath();
- const px=pt.clientX-h.left,py=pt.clientY-h.top,n=Math.max(1,Math.hypot(x-px,y-py)/4);for(let i=0;i<=n;i++){const a=px+(x-px)*i/n-S/2,b=py+(y-py)*i/n;fill({x:a},b-19,b+19)}place(x-S/2,y);pt=e};
+ const px=pt.clientX-h.left,py=pt.clientY-h.top,n=Math.max(1,Math.hypot(x-px,y-py)/12);for(let i=0;i<=n;i++){const a=px+(x-px)*i/n-S/2,b=py+(y-py)*i/n;fill({x:a},b-19,b+19)}place(x-S/2,y);drip(x-S/2,y);pt=e};
+if(!still&&matchMedia('(hover:hover)').matches){const sun=$('sun');hero.addEventListener('pointermove',e=>{const h=hero.getBoundingClientRect();sun.style.opacity=1;sun.style.transform=`translate(${e.clientX-h.left}px,${e.clientY-h.top}px)`});hero.addEventListener('pointerleave',()=>sun.style.opacity=0)}
 addEventListener('pointermove',e=>pt&&brush(e));addEventListener('pointerup',()=>pt=null);addEventListener('pointercancel',()=>pt=null);
 
 /* isprobaj zid */
-const M=[['Glatki zid','glatko'],['Žbuka','zbuka'],['Gruba žbuka','gruba'],['Beton','beton'],['Cigla','cigla']];
-const C=[['Bijela','#ffffff'],['Topla bijela','#f0e4c8'],['Žuta','#ffcb0d'],['Oker','#cf9a35'],['Siva','#b4b3ae'],['Antracit','#51514e']];
-const opt=(a,n,f,k)=>a.map((o,i)=>`<label for="${n}${i}"><input type="radio" name="${n}" id="${n}${i}" value="${i}" ${i===k?'checked':''}><i style="${f(o)}"></i>${o[0]}</label>`).join('');
-$('mats').innerHTML=opt(M,'mat',o=>bg('#fff',o[1]),1);$('cols').innerHTML=opt(C,'col',o=>'background:'+o[1],2);
-const room=$('room'),pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
-const wall=()=>{const m=M[pick('mat')],c=C[pick('col')],d=document.createElement('div');d.style.cssText=bg(c[1],m[1],m[1]==='cigla'?420:560);
- const old=[...room.querySelectorAll('div')];room.insertBefore(d,room.querySelector('svg'));
+const M=[['Glatki zid','glatko',1],['Dekorativna žbuka','zbuka',1],['Fasadna žbuka','gruba',1],['Beton','beton',1],['Cigla','cigla',1],['Prirodni kamen','kamen',1],['Drvena obloga','drvo',1],['Kamene ploče','vapnenac',1]];
+const C=[['Prirodna',''],['Bijela','#ffffff'],['Topla bijela','#f3e7cd'],['Žuta','#ffc90a'],['Oker','#cf9a35'],['Terakota','#c0694c'],['Plavosiva','#93a3ae'],['Antracit','#56565a']];
+const opt=(a,n,f,k)=>a.map((o,i)=>`<label for="${n}${i}" data-n="${n}" data-i="${i}"><input type="radio" name="${n}" id="${n}${i}" value="${i}" ${i===k?'checked':''}><i style="${f(o)}"></i>${o[0]}</label>`).join('');
+$('mats').innerHTML=opt(M,'mat',o=>`background:url(img/${o[1]}.webp) center/150px`,1);
+$('cols').innerHTML=opt(C,'col',o=>o[1]?'background:'+o[1]:'background:linear-gradient(135deg,#a9492f 0 33%,#8c8c88 33% 66%,#a77b48 66%)',3);
+const R=[['Dnevni boravak','boravak','Dnevni boravak s crnim kaučem, foteljom i biljkom'],['Blagovaonica','blagovaonica','Blagovaonica s okruglim stolom i drvenom komodom'],['Fasada','fasada','Ulaz u kuću s drvenim vratima, prozorom i klupom']];
+const pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
+let cur=0,shownKey='',shownRoom='',wt,demo=null,off=false,turn=0,night=false;
+const room=$('room');
+room.innerHTML=`<div id="r2" aria-hidden="true"></div><img id="fg" alt=""><span class="tag" aria-live="polite"></span>`;
+const fg=$('fg'),r2=$('r2'),tag=room.querySelector('.tag');
+const src=(r,n,k)=>`img/sobe/${R[r][1]}-${n?'eve':'day'}-${k}.webp`;
+const cache=new Map,get=u=>{if(!cache.has(u)){const i=new Image;i.src=u;cache.set(u,i.decode().catch(()=>{}))}return cache.get(u)};
+/* Zid je 3D render; boja se nanosi preko njegova stvarnog reljefa i sjena. */
+const wall=async(m,c,fast)=>{
+ const rk=cur+'-'+night,key=[rk,m,c].join();if(key===shownKey)return;shownKey=key;const my=++turn,[mn,mt,mb]=M[m],[cn,cc]=C[c],u=src(cur,night,mt),f=src(cur,night,'fg'),newRoom=rk!==shownRoom;
+ tag.textContent=cc?`${mn}, ${cn.toLowerCase()}`:mn;
+ await Promise.all([get(u),newRoom&&get(f)]);if(my!==turn)return;
+ const d=document.createElement('div');d.className='w';d.innerHTML=`<img src="${u}" alt="" style="${cc?`filter:grayscale(1) brightness(${mb})`:''}">${cc?`<b style="background:${cc}"></b>`:''}`;
+ wt?.progress(1);const old=[...room.querySelectorAll('.w')];room.insertBefore(d,r2);
+ if(newRoom){shownRoom=rk;fg.src=f;fg.alt=R[cur][2]+(night?', navečer':', danju')}
  const rm=()=>old.forEach(o=>o.remove());
- if(still||!old.length)rm();else gsap.fromTo(d,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.7,ease:'power2.inOut',onComplete:rm})};
-$('ctl').addEventListener('change',wall);wall();
+ if(still||!old.length)return rm();
+ if(newRoom){wt=gsap.timeline({onComplete:rm}).fromTo([d,fg],{opacity:0},{opacity:1,duration:.6},0);return}
+ const T=fast?.5:.9,w=room.clientWidth;r2.style.background=cc||'#fff';
+ wt=gsap.timeline({onComplete:rm}).fromTo(d,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:T,ease:'power1.inOut'},0).fromTo(r2,{x:-40,opacity:1},{x:w,duration:T,ease:'power1.inOut'},0).set(r2,{opacity:0})};
+const sel=()=>wall(pick('mat'),pick('col'));
+const warm=()=>{const n=night,r=cur;M.forEach(o=>get(src(r,n,o[1])))};
+const space=i=>{cur=i;[...$('tabs').querySelectorAll('[data-r]')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));sel()};
+$('tabs').innerHTML=R.map((o,i)=>`<button type="button" data-r="${i}">${o[0]}</button>`).join('')+'<button type="button" id="lamp" aria-pressed="false">Večer</button>';
+const stopDemo=()=>{demo?.kill();off=true};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopDemo();if(b.id==='lamp'){night=!night;b.setAttribute('aria-pressed',night);sel()}else space(+b.dataset.r);warm()};
+$('ctl').addEventListener('change',()=>{stopDemo();sel()});
+/* miš iznad uzorka odmah pokazuje taj zid */
+$('ctl').addEventListener('pointerover',e=>{const l=e.target.closest('label[data-n]');if(e.pointerType!=='mouse'||!l)return;stopDemo();const i=+l.dataset.i;wall(l.dataset.n==='mat'?i:pick('mat'),l.dataset.n==='col'?i:pick('col'),true)});
+document.querySelectorAll('.opts').forEach(o=>o.addEventListener('pointerleave',sel));
+/* slike se učitavaju tek kad se dio približi, zatim kratki prikaz */
+const nearIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){nearIO.disconnect();space(0);warm()}},{rootMargin:'900px'});nearIO.observe(room);
+if(!still){const demoIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;demoIO.disconnect();if(off)return;demo=gsap.timeline();[[4,0],[3,0],[1,3]].forEach(([m,c],i)=>demo.call(()=>{$('mat'+m).checked=$('col'+c).checked=true;sel()},null,1.2+i*1.7))},{threshold:.6});demoIO.observe(room)}
 
 /* upit */
 const msg=$('msg'),st=$('st');
 const put=t=>{msg.value=(msg.value.trim()?msg.value.trim()+'\n':'')+t;msg.dispatchEvent(new Event('input',{bubbles:true}));$('kontakt').scrollIntoView();msg.focus({preventScroll:true})};
-$('use').onclick=()=>put(`Materijal: ${M[pick('mat')][0]}, boja: ${C[pick('col')][0]}.`);
+$('use').onclick=()=>put(`${R[cur][0]}: ${M[pick('mat')][0]}, boja: ${C[pick('col')][0]}.`);
 const num=i=>Math.max(0,parseFloat($(i).value)||0),fmt=n=>n.toLocaleString('hr',{maximumFractionDigits:1});
+let total;const shown={a:0,p:0};let ct;
 const calc=()=>{const l=num('c-l'),w=num('c-w'),a=Math.max(0,2*(l+w)*num('c-h')-num('c-o'))+($('c-c').checked?l*w:0),p=Math.ceil(a*num('c-n')/10);
- $('r-a').textContent=fmt(a)+' m²';$('r-p').textContent=p+' l'};
+ const put=()=>{$('r-a').textContent=fmt(Math.round(shown.a*10)/10)+' m²';$('r-p').textContent=Math.round(shown.p)+' l'};ct?.kill();total=[a,p];
+ if(still){Object.assign(shown,{a,p});put()}else ct=gsap.to(shown,{a,p,duration:.6,ease:'power2.out',onUpdate:put})};
 $('calc').addEventListener('input',calc);calc();
-$('add').onclick=()=>put(`Površina: ${$('r-a').textContent}, procjena boje: ${$('r-p').textContent}.`);
+$('add').onclick=()=>put(`Površina: ${fmt(total[0])} m², procjena boje: ${total[1]} l.`);
 const text=()=>{const bad=['name','tel','msg'].filter(i=>{const b=!$(i).value.trim();$(i).setAttribute('aria-invalid',b);return b});
  if(bad.length){st.className='full err';st.textContent='Ispunite: '+bad.map(i=>({name:'ime i prezime',tel:'telefon ili e-mail',msg:'opis radova'})[i]).join(', ')+'.';$(bad[0]).focus();return}
  st.className='full';return `${msg.value.trim()}\n\n${$('name').value.trim()}\n${$('tel').value.trim()}`};
 $('form').onsubmit=e=>{e.preventDefault();const t=text();if(!t)return;const a=document.createElement('a');a.href='mailto:info@pituro.example?subject='+encodeURIComponent('Upit za radove')+'&body='+encodeURIComponent(t);a.click();st.textContent='Upit se otvara u vašem programu za e-mail. Ako se ne otvori, kopirajte ga.'};
 $('copy').onclick=async()=>{const t=text();if(!t)return;try{await navigator.clipboard.writeText(t);st.textContent='Upit je kopiran.'}catch{st.textContent='Kopiranje nije uspjelo. Označite tekst i kopirajte ga ručno.'}};
 
+const fab=$('fab'),vis=new Map([[hero,true]]),fabIO=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));fab.classList.toggle('on',![...vis.values()].some(Boolean))});[hero,$('kontakt')].forEach(e=>fabIO.observe(e));
+
 /* animacije pri pomicanju; tekst je uvijek vidljiv */
 if(!still){
  gsap.registerPlugin(ScrollTrigger);
  gsap.from('#hero .txt>*',{y:36,opacity:0,duration:.8,stagger:.12,ease:'power3.out'});
- gsap.from('#props',{y:60,opacity:0,duration:.9,delay:.5,ease:'power3.out'});
+ gsap.from('#props',{opacity:0,duration:.9,delay:.5,ease:'power3.out'});
  gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
  const on=(t,s='top 85%')=>({trigger:t,start:s,once:true});
  gsap.utils.toArray('.head').forEach(h=>gsap.from(h.children,{y:40,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:on(h,'top 92%')}));
@@ -361,9 +419,13 @@ if(!still){
  const mm=gsap.matchMedia();
  mm.add('(min-width:901px)',()=>{gsap.fromTo('#lay li+li .tx',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',stagger:.5,ease:'none',scrollTrigger:{trigger:'#lay',start:'top 80%',end:'top 22%',scrub:.6}})});
  mm.add('(max-width:900px)',()=>{gsap.utils.toArray('#lay li+li .tx').forEach(t=>gsap.fromTo(t,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:t,start:'top 92%',end:'top 55%',scrub:.6}}))});
- gsap.from('#try',{y:60,duration:.9,ease:'power3.out',scrollTrigger:on('#try')});
+ gsap.from('#try',{y:40,duration:.9,ease:'power3.out',scrollTrigger:on('#try')});
  gsap.fromTo('#line',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:'#flow',start:'top 85%',end:'top 35%',scrub:.6}});
  gsap.from('#flow li:not(#line)',{y:40,duration:.7,stagger:.12,ease:'power3.out',scrollTrigger:on('#flow')});
+ gsap.utils.toArray('#flow path').forEach(p=>{const l=p.getTotalLength();gsap.fromTo(p,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:1.5,ease:'power2.inOut',scrollTrigger:on('#flow')})});
+ gsap.utils.toArray('.num').forEach(n=>gsap.fromTo(n,{'--p':0},{'--p':1,duration:.9,ease:'power3.inOut',scrollTrigger:on(n,'top 88%')}));
+ gsap.to('#props',{yPercent:7,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+ if(!matchMedia('(hover:hover)').matches)gsap.utils.toArray('#svc li').forEach(l=>ScrollTrigger.create({trigger:l,start:'top 56%',end:'bottom 56%',toggleClass:'on'}));
  gsap.from('.res',{x:60,duration:.8,ease:'power3.out',scrollTrigger:on('.res')});
  gsap.from('form',{y:60,duration:.8,ease:'power3.out',scrollTrigger:on('form')});
  gsap.from('#drip',{scaleY:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top 95%',end:'top 55%',scrub:.8}});
