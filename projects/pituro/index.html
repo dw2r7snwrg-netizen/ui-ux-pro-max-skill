@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Pituro</title>
-<meta name="claude:search" content="Website of Pituro, a painting, plastering and facade company, written in Croatian and built around phone calls. A roller paints a plaster wall yellow. Visitors try eight wall materials and eight colours in a living room, a bedroom or on a house facade, by day or evening, see the layers of a wall and calculate paint. White, yellow and black on detailed wall textures. Contractor landing page, wall visualizer.">
+<meta name="claude:search" content="Website of Pituro, an interior painting and plastering company, written in Croatian and built around phone calls. A roller paints a plaster wall yellow. Visitors try eight wall materials and seven colours in a photorealistic living room, see the layers of a wall and calculate paint. White, yellow and black on scanned wall textures. Contractor landing page, wall visualizer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Pituro: bojanje interijera, gletanje, fasade i dekorativne tehnike.">
+<meta name="description" content="Pituro: bojanje interijera, gletanje, dekorativne tehnike i sanacija zidova. Nazovite i dogovorite pregled.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@ header .btn{min-height:44px;padding:8px 20px;white-space:nowrap}
 #hero canvas{position:absolute;inset:0;width:100%;height:100%}
 #hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;pointer-events:none}
 #hero .txt{padding-block:56px 130px}#hero .txt a{pointer-events:auto}
-h1{font-size:clamp(38px,5.2vw,68px);font-weight:800}
+h1{font-size:clamp(38px,4.5vw,62px);font-weight:800}
 #hero p{font-size:19px;color:#33322e;margin:22px 0 30px;max-width:42ch}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 #hero .hint{position:absolute;left:max(5vw,16px);bottom:13px;z-index:3;margin:0;font-size:15px;color:#fff;pointer-events:none}
@@ -193,6 +193,8 @@ main{overflow-x:clip}.tabs:has(button:only-child){display:none}
 #ctl .opts{grid-template-columns:repeat(4,minmax(0,1fr))}#ctl .opts label{flex-direction:column;justify-content:flex-start;gap:7px;padding:8px 6px;text-align:center;font-size:14.5px}
 #ctl .opts i{width:100%;height:54px}
 @media(max-width:900px){#ctl{grid-template-columns:minmax(0,1fr);padding:20px 14px}#stage{position:sticky;top:68px;z-index:4}#room{aspect-ratio:4/3}#room .tag{inset:auto auto 10px 10px;padding:6px 10px}.tabs{padding:8px;gap:6px}.tabs button{padding:8px 11px;font-size:15px}#ctl .opts{gap:6px}#ctl .opts i{height:44px}#ctl .opts label{font-size:13px;padding:6px 4px}}
+#svc .ask{display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:space-between}#svc .ask::before{display:none}
+@media(hover:hover){#svc .ask:hover{color:#fff}}
 </style>
 </head>
 <body>
@@ -214,45 +216,44 @@ main{overflow-x:clip}.tabs:has(button:only-child){display:none}
  <img id="props" src="img/ljestve.webp" width="1080" height="1150" alt="Drvene ljestve i kanta žute boje Pituro">
  <p class="hint">Povucite po zidu i bojajte sami.</p>
  <div class="in">
-  <div class="txt"><h1>Bojimo zidove i uređujemo fasade</h1>
-  <p>Pituro izvodi soboslikarske, gletarske i fasaderske radove. Nazovite, opišite prostor i dogovorite pregled.</p>
+  <div class="txt"><h1>Vaši zidovi, uredno obojeni</h1>
+  <p>Bojimo, gletamo i obnavljamo zidove u stanovima, kućama i poslovnim prostorima. Nazovite nas i dogovorite pregled.</p>
   <div class="row"><a class="btn big" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite 000 000 000</span></a><a class="btn o big" href="#isprobaj">Isprobajte zid</a></div></div>
   <div class="pic"></div>
  </div>
 </section>
 
 <section id="usluge" class="band dark"><div class="in">
- <div class="head"><h2>Što radimo</h2><p>Od jedne sobe do cijele fasade. Svaki posao počinje pregledom podloge, jer o njoj ovisi koliko će boja trajati.</p></div>
- <ul id="svc"></ul>
-<div class="row" style="margin-top:40px"><a class="btn y big" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite i pitajte za svoj zid</span></a></div>
+ <div class="head"><h2>Što radimo</h2><p>Uređujemo jednu sobu ili cijeli prostor. Prvo pregledamo zid, jer dobra priprema znači boju koja dugo ostaje lijepa.</p></div>
+ <ul id="svc"><li class="ask"><h3>Niste sigurni što vaš zid treba?</h3><a class="btn y big" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite i pitajte</span></a></li></ul>
 </div></section>
 
 <section id="slojevi" class="band"><div class="in">
- <div class="head"><h2>Dobar zid ima pet slojeva</h2><p>Boja je samo ono što se vidi. Ovako izgleda unutarnji zid od gole cigle do završnog premaza.</p></div>
+ <div class="head"><h2>Što se krije ispod boje</h2><p>Lijep zid nastaje sloj po sloj. Pogledajte put od gole cigle do završne boje.</p></div>
  <ol id="lay"></ol>
 </div></section>
 
 <section id="isprobaj" class="band" style="background:url(img/zuta.webp)"><div class="in">
- <div class="head"><h2>Isprobajte zid prije bojanja</h2><p style="color:var(--ink)">Prijeđite preko materijala i boja i zid se odmah mijenja. Klikom zadržite izbor i nazovite za cijenu.</p></div>
+ <div class="head"><h2>Pogledajte svoj zid prije bojanja</h2><p style="color:var(--ink)">Odaberite materijal i boju, a zid u sobi odmah se mijenja. Kad pronađete kombinaciju koja vam se sviđa, nazovite nas.</p></div>
  <div id="try"><div id="stage"><div class="tabs" id="tabs" role="group" aria-label="Prostor"></div><div id="room"></div></div>
   <div id="ctl"><fieldset><legend>Materijal</legend><div class="opts" id="mats"></div></fieldset><fieldset><legend>Boja</legend><div class="opts" id="cols"></div></fieldset>
   <div class="row"><a class="btn big" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite za ovaj zid</span></a><button class="btn o" id="use" type="button">Dodajte izbor u upit</button></div></div></div>
 </div></section>
 
-<section class="band dark" style="padding-bottom:0"><div class="in cb"><h2>Imate pitanje? Najbrže je nazvati.</h2><a class="num" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg>000 000 000</a><p style="color:#c9c8c2">Recite nam što bojite, koliko je velik prostor i kada vam odgovara pregled.</p></div></section>
+<section class="band dark" style="padding-bottom:0"><div class="in cb"><h2>Najlakše se dogovorimo telefonom</h2><a class="num" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg>000 000 000</a><p style="color:#c9c8c2">Recite nam što želite urediti, koliko je velik prostor i kada vam odgovara da dođemo.</p></div></section>
 
 <section class="band dark" id="tijek"><div class="in">
- <div class="head"><h2>Kako teče posao</h2></div>
+ <div class="head"><h2>Od poziva do gotovog zida</h2></div>
  <ol id="flow"><li id="line" aria-hidden="true"></li>
-  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8 29 20l-5 8a38 38 0 0 0 14 14l8-5 12 9c-1 7-5 11-11 11C25 57 9 41 9 19 9 13 13 9 20 8z"/><path d="M38 8a18 18 0 0 1 18 18M38 17a9 9 0 0 1 9 9"/></svg><h3>Poziv i pregled</h3><p>Nazovete, dogovorimo termin i dođemo. Mjerimo površine, provjeravamo vlagu, pukotine i stare premaze.</p></li>
-  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h26l12 12v40H14zM40 6v12h12M22 28h22M22 37h22M22 46h12"/></svg><h3>Pisana ponuda</h3><p>Dobivate popis radova, materijala i rokova, stavku po stavku.</p></li>
-  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40 40 6l18 18-34 34zM15 31l18 18M24 58 6 40M40 6l18 18M34 12l18 18"/></svg><h3>Zaštita i priprema</h3><p>Pokrivamo podove i namještaj, zatim saniramo, gletamo i brusimo.</p></li>
-  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h40v16H8zM48 18h8v14H32v8M27 40h10v18H27zM16 26v9M24 26v5"/></svg><h3>Bojanje i predaja</h3><p>Nanosimo završne slojeve, čistimo prostor i zajedno pregledavamo zidove.</p></li>
+  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8 29 20l-5 8a38 38 0 0 0 14 14l8-5 12 9c-1 7-5 11-11 11C25 57 9 41 9 19 9 13 13 9 20 8z"/><path d="M38 8a18 18 0 0 1 18 18M38 17a9 9 0 0 1 9 9"/></svg><h3>Poziv i pregled</h3><p>Dogovorimo termin, dođemo i izmjerimo prostor. Usput provjerimo vlagu, pukotine i stare premaze.</p></li>
+  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h26l12 12v40H14zM40 6v12h12M22 28h22M22 37h22M22 46h12"/></svg><h3>Pisana ponuda</h3><p>Dobivate jasan popis radova, materijala i rokova, stavku po stavku.</p></li>
+  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40 40 6l18 18-34 34zM15 31l18 18M24 58 6 40M40 6l18 18M34 12l18 18"/></svg><h3>Zaštita i priprema</h3><p>Pokrijemo podove i namještaj, a zatim popravimo, izgletamo i izbrusimo zidove.</p></li>
+  <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h40v16H8zM48 18h8v14H32v8M27 40h10v18H27zM16 26v9M24 26v5"/></svg><h3>Bojanje i predaja</h3><p>Nanesemo završne slojeve, počistimo za sobom i zajedno s vama pregledamo zidove.</p></li>
  </ol>
 </div></section>
 
 <section class="band" id="izracun"><div class="in">
- <div class="head"><h2>Koliko boje treba vašoj sobi?</h2></div>
+ <div class="head"><h2>Izračunajte koliko boje trebate</h2></div>
  <div id="calc"><div class="f">
   <label for="c-l">Duljina (m)<input id="c-l" type="number" inputmode="decimal" min="0" step="0.1" value="5"></label>
   <label for="c-w">Širina (m)<input id="c-w" type="number" inputmode="decimal" min="0" step="0.1" value="4"></label>
@@ -262,7 +263,7 @@ main{overflow-x:clip}.tabs:has(button:only-child){display:none}
   <label class="full ck" for="c-c"><input id="c-c" type="checkbox" checked>Bojimo i strop</label>
  </div>
  <div class="res" aria-live="polite"><dl><div><dt>Površina</dt><dd id="r-a"></dd></div><div><dt>Boja</dt><dd id="r-p"></dd></div></dl>
-  <small>Računamo da jedna litra pokriva oko 10 m² u jednom sloju. Stvarna potrošnja ovisi o podlozi i proizvođaču.</small><div class="row"><a class="btn" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite za cijenu</span></a><button class="btn o" id="add" type="button">Dodajte izračun u upit</button></div></div></div>
+  <small>Okvirni izračun: jedna litra pokriva oko 10 m² u jednom sloju. Stvarna potrošnja ovisi o podlozi i vrsti boje.</small><div class="row"><a class="btn" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite za cijenu</span></a><button class="btn o" id="add" type="button">Dodajte izračun u upit</button></div></div></div>
 </div></section>
 
 <section class="band" id="pitanja" style="padding-top:0"><div class="in">
@@ -271,13 +272,13 @@ main{overflow-x:clip}.tabs:has(button:only-child){display:none}
 </div></section>
 
 <section class="band" id="kontakt"><div class="in">
- <div><h2>Nazovite nas i dogovorite pregled</h2><p style="margin:18px 0 26px">Radije pišete? Ispunite obrazac i navedite što treba urediti, okvirnu površinu i kada želite početi.</p><a class="num" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg>000 000 000</a>
+ <div><h2>Dogovorimo pregled</h2><p style="margin:18px 0 26px">Nazovite nas ili ispunite obrazac. Dovoljno je napisati što želite urediti, okvirnu površinu i kada biste htjeli početi.</p><a class="num" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg>000 000 000</a>
   <dl><div><dt>E-mail</dt><dd>info@pituro.example</dd></div></dl>
   <p class="note">Telefon i e-mail su primjeri do unosa pravih podataka.</p></div>
  <form id="form" novalidate><div class="f">
   <label for="name">Ime i prezime<input id="name" autocomplete="name"></label>
   <label for="tel">Telefon ili e-mail<input id="tel"></label>
-  <label class="full" for="msg">Što treba urediti?<textarea id="msg" rows="6" aria-describedby="st"></textarea></label>
+  <label class="full" for="msg">Što želite urediti?<textarea id="msg" rows="6" aria-describedby="st"></textarea></label>
   <div class="full row"><button class="btn">Pripremite e-mail</button><button class="btn o" type="button" id="copy">Kopirajte upit</button></div>
   <div class="full" id="st" role="status"></div></div></form>
  </div>
@@ -285,7 +286,7 @@ main{overflow-x:clip}.tabs:has(button:only-child){display:none}
 </section>
 </main>
 
-<footer class="dark"><div class="in"><b>Pituro</b><span>Soboslikarski i fasaderski radovi</span><a href="tel:000000000">000 000 000</a><a href="#hero">Natrag na vrh</a></div></footer>
+<footer class="dark"><div class="in"><b>Pituro</b><span>Bojanje, gletanje i uređenje zidova</span><a href="tel:000000000">000 000 000</a><a href="#hero">Natrag na vrh</a></div></footer>
 <a class="btn y" id="fab" href="tel:000000000"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.9 7 8.2 9.900a14 14 0 0 0 5.900 5.900L17 14.100l4.200 3.300c-.3 2.200-1.900 3.800-4 3.800C9.500 21.200 2.800 14.500 2.800 6.800c0-2.100 1.600-3.700 3.800-4z" fill="currentColor"/></svg><span>Nazovite 000 000 000</span></a>
 
 <script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script>
@@ -295,27 +296,26 @@ const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:
 const bg=(c,t,s)=>`background-color:${c};background-image:url(img/${t}.webp)`+(s?`;background-size:${s}px`:'');
 
 $('svc').innerHTML=[
- ['#fff','zuta','Bojanje interijera','Zidovi i stropovi u perivim, mat ili antibakterijskim bojama.'],
- ['#fff','glatko','Gletanje i brušenje','Izravnavanje zidova i spojeva gips ploča prije završnog sloja.'],
- ['#fff','gruba','Fasade i termoizolacija','Izolacijski sustavi, završne žbuke i obnova starih fasada.'],
- ['#fff','beton','Dekorativne tehnike','Efekt betona, strukturne žbuke i zidovi s vidljivim potezom gletera.'],
- ['#fff','cigla','Sanacija podloge','Pukotine, oljuštena žbuka i tragovi vlage nakon uklanjanja uzroka.'],
- ['#fff','drvo','Lakiranje stolarije','Vrata, dovratnici, ograde i drvene obloge, s brušenjem i temeljem.']
-].map(([c,t,h,p])=>`<li><i style="${bg(c,t)}"></i><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+ ['#fff','zuta','Bojanje interijera','Ravnomjerno obojeni zidovi i stropovi, s čistim rubovima i bojom po vašem izboru.'],
+ ['#fff','glatko','Gletanje i brušenje','Poravnavamo neravnine i spojeve dok zid ne postane gladak i spreman za boju.'],
+ ['#fff','beton','Dekorativne tehnike','Izgled betona, strukturna žbuka ili vidljiv potez gletera za zid koji se ističe.'],
+ ['#fff','cigla','Sanacija zidova','Popravljamo pukotine, oljuštenu žbuku i mrlje od vlage kada je uzrok uklonjen.'],
+ ['#fff','drvo','Lakiranje stolarije','Vrata, dovratnici, ograde i drvene obloge dobivaju novu zaštitu i svjež izgled.']
+].map(([c,t,h,p])=>`<li><i style="${bg(c,t)}"></i><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')+$('svc').innerHTML;
 
 $('lay').innerHTML=[
- ['','','Cigla','Nosiva podloga. Mora biti suha, čvrsta i bez prašine.'],
- ['#e4dfd3','gruba','Žbuka','Izravnava zid i zatvara fuge. Suši se tjednima.'],
- ['#fff','glatko','Glet','Fini sloj koji se brusi dok zid ne postane gladak.'],
- ['#dcdbd5','glatko','Temeljni premaz','Ujednačava upijanje pa boja ne ostavlja mrlje.'],
- ['#fff','zuta','Boja','Najčešće dva sloja, s razmakom za sušenje.']
+ ['','','Cigla','Čvrsta, suha i čista podloga za sve što slijedi.'],
+ ['#e4dfd3','gruba','Žbuka','Izravnava zid i zatvara fuge među ciglama.'],
+ ['#fff','glatko','Glet','Fini sloj koji brusimo do glatke površine.'],
+ ['#dcdbd5','glatko','Temeljni premaz','Ujednačava upijanje, pa boja ostaje bez mrlja.'],
+ ['#fff','zuta','Boja','Najčešće dva sloja za punu i ravnomjernu boju.']
 ].map(([c,t,h,p])=>`<li><div class="tx" style="${t?bg(c,t):''}"></div><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
 
 $('faq').innerHTML=[
- ['Treba li gletati prije svakog bojanja?','Ne. Ako je zid ravan i stara boja dobro drži, dovoljni su popravci, brušenje i temeljni premaz. Glet je potreban kod novih žbuka, neravnina i vidljivih popravaka.'],
- ['Koliko se čeka između dva sloja?','Kod većine disperzijskih boja nekoliko sati, ovisno o temperaturi i vlazi. Vrijedi podatak s ambalaže boje.'],
- ['Kada se može raditi fasada?','U suhom vremenu, najčešće između 5 i 30 °C, bez jakog sunca i kiše. Točne granice određuje proizvođač sustava.'],
- ['Što učiniti s vlagom i plijesni?','Prvo se traži i uklanja uzrok, na primjer curenje, kondenzacija ili loša izolacija. Bojanje bez toga samo privremeno skriva mrlju.']
+ ['Moram li gletati prije svakog bojanja?','Ne morate. Ako je zid ravan i stara boja dobro drži, dovoljni su sitni popravci, brušenje i temeljni premaz. Glet je potreban kod nove žbuke, neravnina i vidljivih popravaka.'],
+ ['Koliko se čeka između dva sloja boje?','Najčešće nekoliko sati, ovisno o temperaturi i vlazi u prostoru. Točan podatak uvijek stoji na ambalaži boje.'],
+ ['Moram li isprazniti sobu?','Ne nužno. Sitnice i lomljive predmete spremite na sigurno, a veći namještaj obično se odmakne od zidova i pokrije.'],
+ ['Što učiniti s vlagom i plijesni?','Prvo treba pronaći i ukloniti uzrok, na primjer curenje, kondenzaciju ili lošu izolaciju. Bez toga bi se mrlja s vremenom vratila i kroz novu boju.']
 ].map(([q,a])=>`<details><summary>${q}<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M2 11h18" stroke="currentColor" stroke-width="2.5"/></svg></summary><p>${a}</p></details>`).join('');
 
 /* izbornik */
@@ -355,12 +355,12 @@ if(!still&&matchMedia('(hover:hover)').matches){const sun=$('sun');hero.addEvent
 addEventListener('pointermove',e=>pt&&brush(e));addEventListener('pointerup',()=>pt=null);addEventListener('pointercancel',()=>pt=null);
 
 /* isprobaj zid */
-const M=[['Glatki zid','glatko',1],['Dekorativna žbuka','zbuka',1],['Fasadna žbuka','gruba',1.02],['Beton','beton',1.4],['Cigla','cigla',1.73],['Prirodni kamen','kamen',2.14],['Drvena obloga','drvo',3.2],['Kamene ploče','vapnenac',1.36]];
+const M=[['Glatki zid','glatko',1],['Dekorativna žbuka','zbuka',1],['Gruba žbuka','gruba',1.02],['Beton','beton',1.4],['Cigla','cigla',1.73],['Prirodni kamen','kamen',2.14],['Drvena obloga','drvo',3.2],['Kamene ploče','vapnenac',1.36]];
 const C=[['Prirodna',''],['Bijela','#ffffff'],['Topla bijela','#f3e7cd'],['Žuta','#ffc90a'],['Oker','#cf9a35'],['Terakota','#c0694c'],['Plavosiva','#93a3ae'],['Antracit','#56565a']];
 const opt=(a,n,f,k)=>a.map((o,i)=>`<label for="${n}${i}" data-n="${n}" data-i="${i}"><input type="radio" name="${n}" id="${n}${i}" value="${i}" ${i===k?'checked':''}><i style="${f(o)}"></i>${o[0]}</label>`).join('');
 $('mats').innerHTML=opt(M,'mat',o=>`background:url(img/${o[1]}.webp) center/150px`,1);
 $('cols').innerHTML=opt(C,'col',o=>o[1]?'background:'+o[1]:'background:linear-gradient(135deg,#a9492f 0 33%,#8c8c88 33% 66%,#a77b48 66%)',3);
-const R=[['Dnevni boravak','boravak','Dnevni boravak s crnim kaučem, foteljom i biljkom'],['Blagovaonica','blagovaonica','Blagovaonica s okruglim stolom i drvenom komodom'],['Fasada','fasada','Ulaz u kuću s drvenim vratima, prozorom i klupom']];
+const R=[['Dnevni boravak','boravak','Dnevni boravak s crnim kaučem, foteljom i biljkom'],['Blagovaonica','blagovaonica','Blagovaonica s okruglim stolom i drvenom komodom']];
 const READY=1,EVE=false; /* koliko je prostorija i je li večer spremna */
 const pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
 let cur=0,shownKey='',shownRoom='',wt,demo=null,off=false,turn=0,night=false;
@@ -433,7 +433,7 @@ if(!still){
  gsap.utils.toArray('#flow path').forEach(p=>{const l=p.getTotalLength();gsap.fromTo(p,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:1.5,ease:'power2.inOut',scrollTrigger:on('#flow')})});
  gsap.utils.toArray('.num').forEach(n=>gsap.fromTo(n,{'--p':0},{'--p':1,duration:.9,ease:'power3.inOut',scrollTrigger:on(n,'top 88%')}));
  gsap.to('#props',{yPercent:7,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
- if(!matchMedia('(hover:hover)').matches)gsap.utils.toArray('#svc li').forEach(l=>ScrollTrigger.create({trigger:l,start:'top 56%',end:'bottom 56%',toggleClass:'on'}));
+ if(!matchMedia('(hover:hover)').matches)gsap.utils.toArray('#svc li:not(.ask)').forEach(l=>ScrollTrigger.create({trigger:l,start:'top 56%',end:'bottom 56%',toggleClass:'on'}));
  gsap.from('.res',{x:60,duration:.8,ease:'power3.out',scrollTrigger:on('.res')});
  gsap.from('form',{y:60,duration:.8,ease:'power3.out',scrollTrigger:on('form')});
  gsap.from('#drip',{scaleY:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top 95%',end:'top 55%',scrub:.8}});
