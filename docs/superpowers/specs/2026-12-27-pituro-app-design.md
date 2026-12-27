@@ -47,7 +47,7 @@ Cijene, računi, radni sati, obavijesti na mobitel, više firmi u jednoj aplikac
 - Dok nema Firebase postavki, aplikacija radi s jasno označenim oglednim podacima.
 - Izgled: bijela, žuta i crna, Barlow + Source Sans 3, kao na stranici.
 
-## Izmjene po dogovoru s vlasnikom (28. 12. 2026.)
+## Izmjene po dogovoru s vlasnikom (27. 12. 2026.)
 - Žuto zaglavlje, crni glavni gumbi. Boja u kalendaru je osoba, a ne status.
 - Kalendar i poslovi su jedan pogled, Raspored. Popis svih poslova otvara se povećalom.
 - Radnik ima samo svoj popis (danas, sutra, kasnije). Isto ograničenje čuva baza.
