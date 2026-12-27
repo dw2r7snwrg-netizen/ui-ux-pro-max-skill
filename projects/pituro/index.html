@@ -335,9 +335,9 @@ footer{padding-top:160px}footer b{margin-bottom:44px}
   <dl><div><dt>E-mail</dt><dd>info@pituro.example</dd></div></dl>
   <p class="note">Telefon i e-mail su primjeri do unosa pravih podataka.</p></div>
  <form id="form" novalidate><div class="f">
-  <label for="name">Ime i prezime<input id="name" autocomplete="name"></label>
-  <label for="tel">Telefon ili e-mail<input id="tel"></label>
-  <label class="full" for="msg">Opis radova<textarea id="msg" rows="6" aria-describedby="st"></textarea></label>
+  <label for="name">Ime i prezime<input id="name" autocomplete="name" maxlength="120"></label>
+  <label for="tel">Telefon ili e-mail<input id="tel" maxlength="120"></label>
+  <label class="full" for="msg">Opis radova<textarea id="msg" rows="6" maxlength="4000" aria-describedby="st"></textarea></label>
   <div class="full row"><button class="btn">Pripremite e-mail</button><button class="btn o" type="button" id="copy">Kopirajte upit</button></div>
   <div class="full" id="st" role="status"></div></div></form>
  </div>
@@ -530,10 +530,19 @@ const calc=()=>{const l=num('c-l'),w=num('c-w'),a=Math.max(0,2*(l+w)*num('c-h')-
  if(still){Object.assign(shown,{a,p});put()}else ct=gsap.to(shown,{a,p,duration:.6,ease:'power2.out',onUpdate:put})};
 $('calc').addEventListener('input',calc);calc();
 $('add').onclick=()=>put(`Površina: ${fmt(total[0])} m², procjena boje: ${total[1]} l.`);
-const text=()=>{const bad=['name','tel','msg'].filter(i=>{const b=!$(i).value.trim();$(i).setAttribute('aria-invalid',b);return b});
+const text=()=>{const bad=['name','tel','msg'].filter(i=>{const b=$(i).value.trim().length<(i==='tel'?3:1);$(i).setAttribute('aria-invalid',b);return b});
  if(bad.length){st.className='full err';st.textContent='Ispunite: '+bad.map(i=>({name:'ime i prezime',tel:'telefon ili e-mail',msg:'opis radova'})[i]).join(', ')+'.';$(bad[0]).focus();return}
  st.className='full';return `${msg.value.trim()}\n\n${$('name').value.trim()}\n${$('tel').value.trim()}`};
-$('form').onsubmit=e=>{e.preventDefault();const t=text();if(!t)return;const a=document.createElement('a');a.href='mailto:info@pituro.example?subject='+encodeURIComponent('Upit za radove')+'&body='+encodeURIComponent(t);a.click();st.textContent='Upit se otvara u vašem programu za e-mail. Ako se ne otvori, kopirajte ga.'};
+/* Dok nema baze, obrazac otvara e-mail. S postavkama {projectId,apiKey} upit ide ravno u Pituro aplikaciju (projects/pituro-app/UPUTE.md). */
+const BAZA=null,gumb=$('form').querySelector('.btn');if(BAZA)gumb.textContent='Pošaljite upit';
+const mailom=t=>{const a=document.createElement('a');a.href='mailto:info@pituro.example?subject='+encodeURIComponent('Upit za radove')+'&body='+encodeURIComponent(t);a.click();st.textContent='Upit se otvara u vašem programu za e-mail. Ako se ne otvori, kopirajte ga.'};
+let upitId;
+const uBazu=async()=>{const p=`projects/${BAZA.projectId}/databases/(default)/documents`,v=i=>({stringValue:$(i).value.trim()});upitId??=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const o=await fetch(`https://firestore.googleapis.com/v1/${p}:commit?key=${BAZA.apiKey}`,{method:'POST',signal:AbortSignal.timeout(12000),body:JSON.stringify({writes:[{currentDocument:{exists:false},update:{name:`${p}/upiti/${upitId}`,fields:{ime:v('name'),kontakt:v('tel'),opis:v('msg'),status:{stringValue:'novi'},izvor:{stringValue:'stranica'}}},updateTransforms:[{fieldPath:'nastao',setToServerValue:'REQUEST_TIME'}]}]})});
+ /* 409: isti upit je već stigao, samo se odgovor izgubio */
+ if(!o.ok&&o.status!==409)throw Error(o.status)};
+$('form').onsubmit=async e=>{e.preventDefault();const t=text();if(!t||gumb.disabled)return;if(!BAZA)return mailom(t);
+ gumb.disabled=true;st.textContent='Šaljem…';try{await uBazu();upitId=null;$('form').reset();st.textContent='Hvala, upit je poslan. Javit ćemo vam se.'}catch{st.className='full err';st.textContent='Upit nije poslan. Provjerite internet i pokušajte ponovno ili nas nazovite.'}gumb.disabled=false};
 $('copy').onclick=async()=>{const t=text();if(!t)return;try{await navigator.clipboard.writeText(t);st.textContent='Upit je kopiran.'}catch{st.textContent='Kopiranje nije uspjelo. Označite tekst i kopirajte ga ručno.'}};
 
 const fab=$('fab'),vis=new Map([[hero,true]]),fabIO=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));fab.classList.toggle('on',![...vis.values()].some(Boolean))});[hero,$('try'),$('kontakt')].forEach(e=>fabIO.observe(e));

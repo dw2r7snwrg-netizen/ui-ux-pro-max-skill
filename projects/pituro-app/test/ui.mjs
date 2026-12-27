@@ -62,7 +62,7 @@ await Promise.all([
     await k.getByRole('link', {name: 'Pretvori u posao'}).click();
     assert.equal(await p.getByLabel('Klijent').inputValue(), zlo);
     await p.getByLabel('Početak').fill(D); await p.getByRole('button', {name: 'Spremi'}).dblclick(); await p.locator('dialog').waitFor({state: 'detached'});
-    assert.equal(await p.locator('article').filter({hasText: 'onerror'}).count(), 0);
+    assert.equal(await p.locator('main > .popis article').filter({hasText: 'onerror'}).count(), 0);
     await nav(p, 'Poslovi'); await p.getByRole('heading', {name: 'Poslovi', level: 1}).waitFor();
     assert.equal(await p.getByRole('link', {name: /onerror/}).count(), 1);
     assert.equal(await p.evaluate(() => window.XSS), undefined); assert.equal(await p.locator('main img').count(), 0);
@@ -78,6 +78,7 @@ await Promise.all([
     assert.equal(await p.locator('dialog').getByRole('link', {name: 'Uredi'}).count(), 0);
     await p.getByRole('button', {name: 'Označi gotovim'}).click();
     await p.locator('dialog').getByText('Gotovo', {exact: true}).first().waitFor();
+    assert.ok(await p.locator('dialog #poruke').getByText('označen kao gotov').isVisible(), 'poruka se vidi iznad prozora');
     await p.getByRole('button', {name: 'Poništi'}).first().click();
     await p.getByRole('button', {name: 'Označi gotovim'}).waitFor();
     await p.close();
